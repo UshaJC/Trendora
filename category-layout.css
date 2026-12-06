@@ -1,0 +1,1264 @@
+:root {
+      --font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --font-brand: 'Great Vibes', cursive;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      background-image: url('assets/doodle_pattern.jpg');
+      background-repeat: repeat;
+      background-size: 240px auto; /* Small doodle pattern repeating across the entire screen */
+      background-position: top left;
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal Clean Header */
+    .acc-header {
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .acc-brand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #111111;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .acc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #111111;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 1.2rem;
+      border: 1px solid #DDDDDD;
+      border-radius: 999px;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .acc-back-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    /* Page Content Area */
+    .acc-main-area {
+      padding: 1.8rem 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Outer Side Menu Panel - with smooth slide transition */
+    .acc-side-menu {
+      position: relative;
+      width: 180px;
+      min-height: 420px;
+      height: fit-content;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 28px;
+      padding: 16px 10px 24px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      user-select: none;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+    }
+
+    /* Collapsed State: Icon-only bar */
+    .acc-side-menu.collapsed {
+      width: 66px;
+      padding: 16px 6px 24px 6px;
+      align-items: center;
+    }
+
+    /* Slide Toggle Arrow Button */
+    .acc-toggle-btn {
+      position: absolute;
+      top: 20px;
+      right: -13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.7rem;
+      color: #111111;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: all 0.25s ease;
+      z-index: 10;
+    }
+
+    .acc-toggle-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+      transform: scale(1.1);
+    }
+
+    .acc-toggle-btn i {
+      transition: transform 0.3s ease;
+    }
+
+    .acc-side-menu.collapsed .acc-toggle-btn i {
+      transform: rotate(180deg);
+    }
+
+    /* Top Category Header Pill */
+    .acc-category-pill {
+      background: #F4F4F4;
+      border: 1px solid #111111;
+      border-radius: 14px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+
+    .acc-side-menu.collapsed .acc-category-pill {
+      border: none;
+      background: transparent;
+      padding: 0;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .acc-category-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #111111;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .acc-category-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .acc-category-label {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, max-width 0.25s ease;
+    }
+
+    .acc-side-menu.collapsed .acc-category-label {
+      max-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Subcategory Rows Stack - reduced spacing between widgets */
+    .acc-subcat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 2px;
+    }
+
+    .acc-subcat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 2px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .acc-side-menu.collapsed .acc-subcat-row {
+      justify-content: center;
+      padding: 2px 0;
+      gap: 0;
+    }
+
+    /* Rounded Square Box */
+    .acc-subcat-box {
+      width: 38px;
+      height: 38px;
+      background: #F4F4F4;
+      border: 1px solid #111111;
+      border-radius: 9px;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .acc-subcat-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .acc-subcat-row:hover .acc-subcat-box {
+      background: #EAEAEA;
+      transform: translateY(-1px);
+    }
+
+    .acc-subcat-row.active {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .acc-subcat-row.active .acc-subcat-box {
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .acc-subcat-row.active .acc-subcat-box:empty {
+      background: #111111;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Subcategory Serif Label */
+    .acc-subcat-label {
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: 0.01em;
+      transition: opacity 0.2s ease, max-width 0.25s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+
+    .acc-subcat-row.active .acc-subcat-label {
+      font-weight: 700;
+    }
+
+    .acc-side-menu.collapsed .acc-subcat-label {
+      max-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Tooltip on hover when side menu is collapsed */
+    .acc-side-menu.collapsed .acc-subcat-row:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: calc(100% + 14px);
+      top: 50%;
+      transform: translateY(-50%);
+      background: #111111;
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Delete Button for Custom-added items */
+    .acc-subcat-delete {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: #888888;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      padding: 0 4px;
+    }
+
+    .acc-subcat-row:hover .acc-subcat-delete {
+      opacity: 1;
+    }
+
+    .acc-subcat-delete:hover {
+      color: #E53935;
+    }
+
+    .acc-side-menu.collapsed .acc-subcat-delete {
+      display: none;
+    }
+
+    /* Side Menu Action Buttons Group */
+    .acc-side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+      width: 100%;
+    }
+
+    .acc-add-btn {
+      padding: 8px 10px;
+      background: #FAFAFA;
+      border: 1px dashed #111111;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #111111;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .acc-add-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+      border-style: solid;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .acc-upload-prod-sidebar-btn {
+      background: #111111;
+      color: #FFFFFF;
+      border: 1px solid #111111;
+    }
+
+    .acc-upload-prod-sidebar-btn:hover {
+      background: #333333;
+      border-color: #333333;
+    }
+
+    .acc-side-menu.collapsed .acc-side-actions {
+      align-items: center;
+    }
+
+    .acc-side-menu.collapsed .acc-add-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 9px;
+    }
+
+    .acc-side-menu.collapsed .acc-add-btn span {
+      display: none;
+    }
+
+    /* Modal Overlay & Card */
+    .acc-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .acc-modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .acc-modal-card {
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      width: 390px;
+      max-width: calc(100vw - 2rem);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+      transform: scale(0.96);
+      transition: transform 0.2s ease;
+    }
+
+    .acc-modal-overlay.open .acc-modal-card {
+      transform: scale(1);
+    }
+
+    .acc-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #EEEEEE;
+    }
+
+    .acc-modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #111111;
+    }
+
+    .acc-modal-close {
+      background: #F4F4F4;
+      border: 1px solid #DDDDDD;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 1.3rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #333333;
+      transition: all 0.2s ease;
+    }
+
+    .acc-modal-close:hover {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .acc-modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .acc-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .acc-form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #222222;
+      letter-spacing: -0.01em;
+    }
+
+    .acc-form-input {
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #111111;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      color: #111111;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #FAFAFA;
+    }
+
+    .acc-form-input:focus {
+      background: #FFFFFF;
+      border-color: #111111;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .acc-form-select {
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 14px;
+      padding-right: 2.5rem;
+    }
+
+    /* File Dropzone */
+    .acc-file-dropzone {
+      position: relative;
+      border: 1px dashed #111111;
+      border-radius: 14px;
+      padding: 1.2rem 1rem;
+      background: #FAFAFA;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 110px;
+    }
+
+    .acc-file-dropzone:hover {
+      background: #F3F3F3;
+      border-color: #000000;
+    }
+
+    .acc-file-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .acc-dropzone-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+
+    .acc-dropzone-icon {
+      font-size: 1.6rem;
+      color: #333333;
+    }
+
+    .acc-dropzone-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .acc-dropzone-hint {
+      font-size: 0.75rem;
+      color: #777777;
+    }
+
+    .acc-dropzone-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .acc-preview-box {
+      width: 44px;
+      height: 44px;
+      background: #F4F4F4;
+      border: 1px solid #111111;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .acc-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .acc-preview-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #333333;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .acc-preview-remove {
+      background: #EEEEEE;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #555555;
+      transition: all 0.2s ease;
+    }
+
+    .acc-preview-remove:hover {
+      background: #FF3B30;
+      color: #FFFFFF;
+    }
+
+    .acc-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .acc-btn-cancel {
+      padding: 0.65rem 1.2rem;
+      border: 1px solid #DDDDDD;
+      background: #FFFFFF;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #444444;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .acc-btn-cancel:hover {
+      background: #F5F5F5;
+      border-color: #CCCCCC;
+      color: #111111;
+    }
+
+    .acc-btn-submit {
+      padding: 0.65rem 1.4rem;
+      border: 1px solid #111111;
+      background: #111111;
+      color: #FFFFFF;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .acc-btn-submit:hover {
+      background: #333333;
+      border-color: #333333;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Product Modal Card Extensions */
+    .acc-product-modal-card {
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .acc-modal-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .acc-modal-subtitle {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #777777;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .acc-form-textarea {
+      resize: vertical;
+      min-height: 80px;
+      line-height: 1.5;
+    }
+
+    .acc-form-row {
+      display: flex;
+      gap: 0.85rem;
+    }
+
+    .acc-flex-1 {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .acc-flex-2 {
+      flex: 1.6;
+      min-width: 0;
+    }
+
+    .acc-product-preview-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+    }
+
+    .acc-product-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Delete Button on Custom Products */
+    .acc-product-delete-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      line-height: 1;
+      color: #555555;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.2s ease;
+      z-index: 5;
+    }
+
+    .acc-product-card:hover .acc-product-delete-btn {
+      opacity: 1;
+    }
+
+    .acc-product-delete-btn:hover {
+      background: #E53935;
+      color: #FFFFFF;
+      border-color: #E53935;
+      transform: scale(1.1);
+    }
+
+    /* Products Display Layout Section */
+    .acc-products-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: all 0.3s ease;
+    }
+
+    /* Products Header Bar - compact title layout with category icon */
+    .acc-products-header {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      padding: 0.45rem 1rem 0.45rem 0.55rem;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #111111;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .acc-section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .acc-section-title-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .acc-title-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .acc-section-title {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    .acc-item-count-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #666666;
+      background: #F4F4F4;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #DDDDDD;
+      white-space: nowrap;
+    }
+
+    /* Product Cards Grid - compact reduced size */
+    .acc-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 185px));
+      gap: 1.1rem;
+    }
+
+    /* Product Card: Shows picture & price only (borderless luxury cards) */
+    .acc-product-card {
+      background: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.2s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .acc-product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .acc-product-img-wrap {
+      width: 100%;
+      height: 155px;
+      background: #F8F8F8;
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .acc-product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+
+    .acc-product-card:hover .acc-product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .acc-product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 2px 4px;
+    }
+
+    .acc-product-price {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.01em;
+    }
+
+    .acc-product-action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #111111;
+      color: #FFFFFF;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .acc-product-action-btn:hover {
+      background: #333333;
+      transform: scale(1.1);
+    }
+
+    /* Empty state if category has no products */
+    .acc-empty-products {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed #111111;
+      border-radius: 20px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .acc-empty-icon {
+      font-size: 2.2rem;
+      color: #888888;
+    }
+
+    .acc-empty-text {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      color: #111111;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .acc-empty-subtext {
+      font-size: 0.9rem;
+      color: #666666;
+    }
+
+    /* In-Page Right Side Selected Product Details Layout (Opens in the same page, shifting products) */
+    .acc-product-detail-panel {
+      display: none;
+      width: 380px;
+      min-width: 330px;
+      max-width: 410px;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 24px;
+      padding: 18px 20px 22px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+      flex-direction: column;
+      gap: 1.15rem;
+      position: sticky;
+      top: 90px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      flex-shrink: 0;
+      animation: panelFadeSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .acc-product-detail-panel.open {
+      display: flex;
+    }
+
+    @keyframes panelFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .acc-product-detail-panel::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .acc-product-detail-panel::-webkit-scrollbar-thumb {
+      background: #CCCCCC;
+      border-radius: 999px;
+    }
+
+    .acc-detail-panel-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #EEEEEE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .acc-detail-panel-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .acc-detail-panel-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888888;
+    }
+
+    .acc-detail-panel-heading {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.1;
+    }
+
+    .acc-detail-panel-close {
+      background: #F4F4F4;
+      border: 1px solid #111111;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #111111;
+      transition: all 0.2s ease;
+    }
+
+    .acc-detail-panel-close:hover {
+      background: #111111;
+      color: #FFFFFF;
+      transform: rotate(90deg);
+    }
+
+    .acc-detail-panel-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    /* Picture in Detail Panel */
+    .acc-detail-img-frame {
+      width: 100%;
+      height: 235px;
+      background: #F8F8F8;
+      border: 1px solid #111111;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .acc-detail-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .acc-detail-img-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Info Block: Title & Price */
+    .acc-detail-info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #EEEEEE;
+    }
+
+    .acc-detail-product-title {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.2;
+    }
+
+    .acc-detail-price-tag {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.01em;
+    }
+
+    /* Sections inside Detail Panel */
+    .acc-detail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .acc-detail-section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #666666;
+    }
+
+    .acc-detail-section-label i {
+      font-size: 0.8rem;
+    }
+
+    .acc-detail-desc-text {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #333333;
+      background: #FAFAFA;
+      border: 1px solid #EEEEEE;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    /* Product Link Styling */
+    .acc-detail-link-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #FAFAFA;
+      border: 1px solid #111111;
+      border-radius: 12px;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .acc-detail-raw-url {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #111111;
+      font-size: 0.85rem;
+      font-family: 'Plus Jakarta Sans', monospace, sans-serif;
+    }
+
+    .acc-detail-raw-url:hover .acc-detail-url-text {
+      text-decoration: underline;
+    }
+
+    .acc-detail-url-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .acc-detail-url-icon {
+      font-size: 0.75rem;
+      color: #777777;
+      flex-shrink: 0;
+    }
+
+    .acc-detail-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #111111;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .acc-detail-copy-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    .acc-detail-copy-btn.copied {
+      background: #2E7D32;
+      border-color: #2E7D32;
+      color: #FFFFFF;
+    }
+
+    .acc-detail-visit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #111111;
+      color: #FFFFFF;
+      text-decoration: none;
+      border: 1px solid #111111;
+      border-radius: 12px;
+      padding: 0.8rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .acc-detail-visit-btn:hover {
+      background: #333333;
+      border-color: #333333;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Highlight card when details panel is open for it - borderless subtle highlight */
+    .acc-product-card.active-selected {
+      border: none;
+      background: #F5F5F5;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 992px) {
+      .acc-main-area {
+        flex-direction: column;
+      }
+      .acc-product-detail-panel.open {
+        width: 100%;
+        max-width: 100%;
+        position: static;
+        max-height: none;
+      }
+    }

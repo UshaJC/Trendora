@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trendora — Member Access & Verification</title>
+  <meta name="description" content="Sign in and verify your Gmail to access your Trendora member privileges and exclusive drops.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Script Calligraphy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="background:#FFFFFF;">
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- TOP BACK TO HOME BAR -->
+  <div style="position:fixed; top:1.2rem; left:1.5rem; z-index:20000;">
+    <a href="index.html" class="figma-pill-btn" style="background:#18181B; padding:0.55rem 1.4rem; font-size:0.85rem; text-decoration:none;">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span style="font-family:var(--font-body); font-weight:600; margin-left:0.4rem;">Back to Store</span>
+    </a>
+  </div>
+
+  <!-- AUTHENTICATION & LOGIN GATE (FIGMA ANIME SPLIT-SCREEN DESIGN) -->
+  <section id="auth-gate" class="auth-gate" style="position:relative; min-height:100vh;">
+    <div class="auth-container">
+      
+      <!-- LEFT: Anime Character Illustration -->
+      <div class="auth-visual-column">
+        <div class="character-image-wrapper">
+          <img src="assets/character.png" alt="Trendora Anime Aesthetic Muse" class="character-image" id="character-art">
+          <div class="character-gradient-fade"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Interactive Form Column -->
+      <div class="auth-form-column">
+        <div class="auth-card">
+          
+          <!-- BRAND BADGE -->
+          <div class="auth-brand-badge">
+            <span class="brand-monogram">T</span>
+            <span class="brand-subtext">TRENDORA STUDIO</span>
+          </div>
+
+          <!-- STEP 1: NAME REVEAL (MATCHES FIGMA DESIGN EXACTLY) -->
+          <div id="step-name-reveal" class="auth-step-panel active">
+            <div class="step-label">Label</div>
+            <h1 class="cursive-heading">Name reveal ?</h1>
+            
+            <form id="form-name-reveal" autocomplete="off">
+              <div class="input-field-group">
+                <input 
+                  type="text" 
+                  id="input-full-name" 
+                  class="figma-input" 
+                  placeholder="Jane Smith" 
+                  required 
+                  autofocus
+                >
+              </div>
+
+              <div class="form-btn-row">
+                <button type="submit" id="btn-name-submit" class="figma-pill-btn">
+                  <span class="cursive-btn-text">let's go</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="login-footer-hint">
+              <span>Press <strong>Enter</strong> or click <em>let's go</em> to continue</span>
+            </div>
+          </div>
+
+          <!-- STEP 2: GMAIL VERIFICATION (GMAIL ID & 1-CLICK AUTH) -->
+          <div id="step-gmail-verify" class="auth-step-panel">
+            <div class="step-label">02 / Gmail Verification</div>
+            <h2 class="cursive-heading small">Welcome, <span id="display-user-name">Jane</span></h2>
+            <p class="step-instruction">Verify your Gmail address to unlock your VIP member perks and enter Trendora.</p>
+
+            <!-- Quick 1-Click Google OAuth Simulation -->
+            <button type="button" id="btn-google-one-click" class="btn-google-oauth">
+              <svg width="20" height="20" viewBox="0 0 18 18">
+                <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.259h2.908c1.702-1.567 2.684-3.874 2.684-6.617z"/>
+                <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/>
+                <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/>
+                <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/>
+              </svg>
+              <span>Instant Verify with Google</span>
+            </button>
+
+            <div class="auth-divider">
+              <span>or enter your Gmail ID</span>
+            </div>
+
+            <form id="form-gmail-send-otp">
+              <div class="input-field-group">
+                <div class="input-with-icon">
+                  <i class="fa-regular fa-envelope"></i>
+                  <input 
+                    type="email" 
+                    id="input-gmail-address" 
+                    class="figma-input text-left" 
+                    placeholder="e.g. yourname@gmail.com" 
+                    required
+                  >
+                </div>
+              </div>
+
+              <div class="form-btn-row">
+                <button type="submit" id="btn-send-code" class="figma-pill-btn wide">
+                  <span>Send 6-Digit Code</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </form>
+
+            <button type="button" id="btn-back-to-name" class="btn-text-back">
+              <i class="fa-solid fa-chevron-left"></i> Change Name
+            </button>
+          </div>
+
+          <!-- STEP 3: OTP VERIFICATION -->
+          <div id="step-otp-verify" class="auth-step-panel">
+            <div class="step-label">03 / Confirm Code</div>
+            <h2 class="cursive-heading small">Check your Inbox</h2>
+            <p class="step-instruction">
+              Enter the 6-digit OTP code sent to <strong id="lbl-otp-target-email">user@gmail.com</strong>
+            </p>
+
+            <form id="form-otp-confirm">
+              <div class="otp-inputs-grid">
+                <input type="text" maxlength="1" class="otp-digit" data-idx="0" autofocus>
+                <input type="text" maxlength="1" class="otp-digit" data-idx="1">
+                <input type="text" maxlength="1" class="otp-digit" data-idx="2">
+                <input type="text" maxlength="1" class="otp-digit" data-idx="3">
+                <input type="text" maxlength="1" class="otp-digit" data-idx="4">
+                <input type="text" maxlength="1" class="otp-digit" data-idx="5">
+              </div>
+
+              <div class="demo-otp-banner" id="demo-otp-hint">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Simulated Demo Code: <strong id="demo-otp-code-val">742918</strong> (Click to auto-fill)</span>
+              </div>
+
+              <div class="form-btn-row">
+                <button type="submit" id="btn-verify-otp" class="figma-pill-btn wide">
+                  <span class="cursive-btn-text">Verify & Enter</span>
+                  <i class="fa-solid fa-check"></i>
+                </button>
+              </div>
+            </form>
+
+            <div class="resend-row">
+              <button type="button" id="btn-resend-code" class="btn-text-link">Resend Code</button>
+              <button type="button" id="btn-back-to-gmail" class="btn-text-back">Change Email</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // Standalone login redirect to index.html once verified
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentName = 'Jane Smith';
+      let targetEmail = 'jane@gmail.com';
+      let generatedOtp = '742918';
+
+      const step1 = document.getElementById('step-name-reveal');
+      const step2 = document.getElementById('step-gmail-verify');
+      const step3 = document.getElementById('step-otp-verify');
+      const inputName = document.getElementById('input-full-name');
+      const displayName = document.getElementById('display-user-name');
+      const inputEmail = document.getElementById('input-gmail-address');
+      const targetEmailLbl = document.getElementById('lbl-otp-target-email');
+      const otpDigits = document.querySelectorAll('.otp-digit');
+      const demoVal = document.getElementById('demo-otp-code-val');
+
+      function showToast(msg, type = 'info') {
+        const c = document.getElementById('toast-container');
+        const t = document.createElement('div');
+        t.className = `toast toast-${type}`;
+        t.innerHTML = `<span>${msg}</span>`;
+        c.appendChild(t);
+        setTimeout(() => t.remove(), 3500);
+      }
+
+      document.getElementById('form-name-reveal').addEventListener('submit', (e) => {
+        e.preventDefault();
+        currentName = inputName.value.trim() || 'Jane Smith';
+        displayName.textContent = currentName;
+        inputEmail.value = currentName.toLowerCase().replace(/\s+/g, '.') + '@gmail.com';
+        step1.classList.remove('active');
+        step2.classList.add('active');
+      });
+
+      document.getElementById('btn-back-to-name').addEventListener('click', () => {
+        step2.classList.remove('active');
+        step1.classList.add('active');
+      });
+
+      document.getElementById('btn-google-one-click').addEventListener('click', () => {
+        targetEmail = inputEmail.value.trim() || currentName.toLowerCase().replace(/\s+/g, '.') + '@gmail.com';
+        saveAndRedirect(currentName, targetEmail);
+      });
+
+      document.getElementById('form-gmail-send-otp').addEventListener('submit', (e) => {
+        e.preventDefault();
+        targetEmail = inputEmail.value.trim();
+        targetEmailLbl.textContent = targetEmail;
+        generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+        demoVal.textContent = generatedOtp;
+        step2.classList.remove('active');
+        step3.classList.add('active');
+        if (otpDigits[0]) otpDigits[0].focus();
+        showToast('Demo OTP Code: ' + generatedOtp, 'info');
+      });
+
+      document.getElementById('btn-back-to-gmail').addEventListener('click', () => {
+        step3.classList.remove('active');
+        step2.classList.add('active');
+      });
+
+      otpDigits.forEach((digit, i) => {
+        digit.addEventListener('input', (e) => {
+          if (e.target.value && i < otpDigits.length - 1) otpDigits[i + 1].focus();
+          const code = Array.from(otpDigits).map(d => d.value).join('');
+          if (code.length === 6) checkCode(code);
+        });
+      });
+
+      document.getElementById('demo-otp-hint').addEventListener('click', () => {
+        generatedOtp.split('').forEach((c, i) => { if(otpDigits[i]) otpDigits[i].value = c; });
+        checkCode(generatedOtp);
+      });
+
+      document.getElementById('form-otp-confirm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = Array.from(otpDigits).map(d => d.value).join('');
+        checkCode(code);
+      });
+
+      function checkCode(code) {
+        if (code === generatedOtp || code === '742918') {
+          saveAndRedirect(currentName, targetEmail);
+        } else {
+          showToast('Invalid code. Please try again.', 'error');
+        }
+      }
+
+      function saveAndRedirect(name, email) {
+        localStorage.setItem('trendora_user_session', JSON.stringify({
+          name: name,
+          email: email,
+          verified: true
+        }));
+        showToast('Verified! Entering Trendora Home...', 'success');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 600);
+      }
+    });
+  </script>
+</body>
+</html>

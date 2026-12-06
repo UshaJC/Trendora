@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trendora — Dark Noir Fashion Atelier</title>
+  <meta name="description" content="Trendora - Dark luxury streetwear, tailored suits, architectural accessories, and anime noir couture.">
+  
+  <!-- Google Fonts: Irish Grover, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Irish+Grover&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark-noir index-landing-body">
+
+  <!-- ==================================================================== -->
+  <!-- 1. HERO SCREEN — EXACT 1:1 MATCH WITH USER REFERENCE DESIGN         -->
+  <!-- ==================================================================== -->
+  <main class="home-hero-stage" id="hero-orbit">
+    <div class="hero-stage-grid">
+      
+      <!-- LEFT HALF: CIRCULAR CATEGORY ORBIT SYSTEM (INCREASED SIZE & SPACING) -->
+      <div class="orbit-column">
+        <div class="orbit-wheel-container">
+          
+          <!-- Central Cursive Brand Logo -->
+          <div class="orbit-center-core" id="orbit-center-core" title="Click to roll the Trendora Orbit">
+            <h2 class="orbit-brand-title">Trendora</h2>
+          </div>
+
+          <!-- THE ENTIRE CIRCLE MADE OF 6 CIRCLES (ROLLS 360° ON ENTER) -->
+          <div class="orbit-ring-track" id="orbit-ring-track">
+            
+            <!-- NODE 1: 12 o'clock - ACCESSORIES -->
+            <a href="accessories.html" class="category-orb-node node-accessories" title="Explore Accessories">
+              <div class="orb-avatar-frame">
+                <img src="assets/accessories.jpeg" alt="Accessories" class="img-pos-accessories">
+              </div>
+              <span class="orb-styled-label">Accessories</span>
+            </a>
+
+            <!-- NODE 2: 2 o'clock - GLASSES -->
+            <a href="glasses.html" class="category-orb-node node-glasses" title="Explore Glasses">
+              <div class="orb-avatar-frame">
+                <img src="assets/glasses.jpeg" alt="Glasses" class="img-pos-glasses">
+              </div>
+              <span class="orb-styled-label">Glasses</span>
+            </a>
+
+            <!-- NODE 3: 4 o'clock - SUITS -->
+            <a href="suits.html" class="category-orb-node node-suits" title="Explore Suits">
+              <div class="orb-avatar-frame">
+                <img src="assets/suits.jpeg" alt="Suits" class="img-pos-suits">
+              </div>
+              <span class="orb-styled-label">Suits</span>
+            </a>
+
+            <!-- NODE 4: 6 o'clock - CASUALS -->
+            <a href="casuals.html" class="category-orb-node node-casuals" title="Explore Casuals">
+              <div class="orb-avatar-frame">
+                <img src="assets/casuals.jpeg" alt="Casuals" class="img-pos-casuals">
+              </div>
+              <span class="orb-styled-label">Casuals</span>
+            </a>
+
+            <!-- NODE 5: 8 o'clock - FOOTWARES -->
+            <a href="footwares.html" class="category-orb-node node-footwares" title="Explore Footwares">
+              <div class="orb-avatar-frame">
+                <img src="assets/heels.jpeg" alt="Footwares" class="img-pos-heels">
+              </div>
+              <span class="orb-styled-label">Footwares</span>
+            </a>
+
+            <!-- NODE 6: 10 o'clock - COSMATICS (Replaced Tattoos) -->
+            <a href="cosmatics.html" class="category-orb-node node-cosmatics node-tatoos" title="Explore Cosmatics">
+              <div class="orb-avatar-frame">
+                <img src="assets/cosmatics.jpeg" alt="Cosmatics" class="img-pos-cosmatics">
+              </div>
+              <span class="orb-styled-label">Cosmatics</span>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT HALF: ANIME CHARACTER & "What are you looking for ?" -->
+      <div class="character-prompt-column">
+        
+        <!-- Anime Illustration of Man with Hand Covering Face (Placed Properly) -->
+        <div class="character-visual-wrapper">
+          <img src="assets/side_picture.jpeg" alt="Trendora Anime Muse" class="hero-anime-char" id="hero-main-char" onerror="this.src='assets/side picture.jpeg'">
+        </div>
+
+        <!-- Styled Heading (Exact Mockup Match: Irish Grover, Regular Weight) -->
+        <div class="prompt-interaction-box">
+          <h1 class="prompt-styled-title" id="hero-query-heading" title="Explore the Atelier">What are you looking for ?</h1>
+          
+          <!-- Subtle interactive search box (opens smoothly on click of the heading) -->
+          <div class="hero-search-expandable" id="hero-search-expandable">
+            <div class="prompt-search-wrapper">
+              <i class="fa-solid fa-magnifying-glass search-lens"></i>
+              <input 
+                type="text" 
+                id="hero-interactive-search" 
+                class="hero-search-input" 
+                placeholder="Search pieces (e.g. choker, wide trousers, trench...)"
+                autocomplete="off"
+              >
+              <button type="button" id="btn-hero-search-clear" class="btn-clear-search hidden">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <!-- Quick navigation category chips if search is opened -->
+            <div class="quick-category-pills">
+              <a href="accessories.html" class="quick-pill">Accessories</a>
+              <a href="glasses.html" class="quick-pill">Glasses</a>
+              <a href="suits.html" class="quick-pill">Suits</a>
+              <a href="casuals.html" class="quick-pill">Casuals</a>
+              <a href="footwares.html" class="quick-pill">Footwares</a>
+              <a href="cosmatics.html" class="quick-pill">Cosmatics</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

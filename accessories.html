@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessories — Trendora</title>
+  
+  <!-- Google Fonts: Cormorant Garamond (Luxury High-Fashion), Cinzel, Italiana, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      --font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --font-brand: 'Great Vibes', cursive;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      background-image: url('assets/doodle_pattern.jpg');
+      background-repeat: repeat;
+      background-size: 240px auto; /* Small doodle pattern repeating across the entire screen */
+      background-position: top left;
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal Clean Header */
+    .acc-header {
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .acc-brand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #111111;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .acc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #111111;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 1.2rem;
+      border: 1px solid #DDDDDD;
+      border-radius: 999px;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .acc-back-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    /* Page Content Area */
+    .acc-main-area {
+      padding: 1.8rem 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Outer Side Menu Panel - with smooth slide transition */
+    .acc-side-menu {
+      position: relative;
+      width: 180px;
+      min-height: 420px;
+      height: fit-content;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 28px;
+      padding: 16px 10px 24px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      user-select: none;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+    }
+
+    /* Collapsed State: Icon-only bar */
+    .acc-side-menu.collapsed {
+      width: 66px;
+      padding: 16px 6px 24px 6px;
+      align-items: center;
+    }
+
+    /* Slide Toggle Arrow Button */
+    .acc-toggle-btn {
+      position: absolute;
+      top: 20px;
+      right: -13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.7rem;
+      color: #111111;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: all 0.25s ease;
+      z-index: 10;
+    }
+
+    .acc-toggle-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+      transform: scale(1.1);
+    }
+
+    .acc-toggle-btn i {
+      transition: transform 0.3s ease;
+    }
+
+    .acc-side-menu.collapsed .acc-toggle-btn i {
+      transform: rotate(180deg);
+    }
+
+    /* Top Category Header Pill */
+    .acc-category-pill {
+      background: #F4F4F4;
+      border: 1px solid #111111;
+      border-radius: 14px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+
+    .acc-side-menu.collapsed .acc-category-pill {
+      border: none;
+      background: transparent;
+      padding: 0;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .acc-category-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #111111;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .acc-category-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .acc-category-label {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, max-width 0.25s ease;
+    }
+
+    .acc-side-menu.collapsed .acc-category-label {
+      max-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Subcategory Rows Stack - reduced spacing between widgets */
+    .acc-subcat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 2px;
+    }
+
+    .acc-subcat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 2px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .acc-side-menu.collapsed .acc-subcat-row {
+      justify-content: center;
+      padding: 2px 0;
+      gap: 0;
+    }
+
+    /* Rounded Square Box */
+    .acc-subcat-box {
+      width: 38px;
+      height: 38px;
+      background: #F4F4F4;
+      border: 1px solid #111111;
+      border-radius: 9px;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .acc-subcat-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .acc-subcat-row:hover .acc-subcat-box {
+      background: #EAEAEA;
+      transform: translateY(-1px);
+    }
+
+    .acc-subcat-row.active {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .acc-subcat-row.active .acc-subcat-box {
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .acc-subcat-row.active .acc-subcat-box:empty {
+      background: #111111;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Subcategory Serif Label */
+    .acc-subcat-label {
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: 0.01em;
+      transition: opacity 0.2s ease, max-width 0.25s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+
+    .acc-subcat-row.active .acc-subcat-label {
+      font-weight: 700;
+    }
+
+    .acc-side-menu.collapsed .acc-subcat-label {
+      max-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Tooltip on hover when side menu is collapsed */
+    .acc-side-menu.collapsed .acc-subcat-row:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: calc(100% + 14px);
+      top: 50%;
+      transform: translateY(-50%);
+      background: #111111;
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Delete Button for Custom-added items */
+    .acc-subcat-delete {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: #888888;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      padding: 0 4px;
+    }
+
+    .acc-subcat-row:hover .acc-subcat-delete {
+      opacity: 1;
+    }
+
+    .acc-subcat-delete:hover {
+      color: #E53935;
+    }
+
+    .acc-side-menu.collapsed .acc-subcat-delete {
+      display: none;
+    }
+
+    /* Side Menu Action Buttons Group */
+    .acc-side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+      width: 100%;
+    }
+
+    .acc-add-btn {
+      padding: 8px 10px;
+      background: #FAFAFA;
+      border: 1px dashed #111111;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #111111;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .acc-add-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+      border-style: solid;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .acc-upload-prod-sidebar-btn {
+      background: #111111;
+      color: #FFFFFF;
+      border: 1px solid #111111;
+    }
+
+    .acc-upload-prod-sidebar-btn:hover {
+      background: #333333;
+      border-color: #333333;
+    }
+
+    .acc-side-menu.collapsed .acc-side-actions {
+      align-items: center;
+    }
+
+    .acc-side-menu.collapsed .acc-add-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 9px;
+    }
+
+    .acc-side-menu.collapsed .acc-add-btn span {
+      display: none;
+    }
+
+    /* Modal Overlay & Card */
+    .acc-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .acc-modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .acc-modal-card {
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      width: 390px;
+      max-width: calc(100vw - 2rem);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+      transform: scale(0.96);
+      transition: transform 0.2s ease;
+    }
+
+    .acc-modal-overlay.open .acc-modal-card {
+      transform: scale(1);
+    }
+
+    .acc-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #EEEEEE;
+    }
+
+    .acc-modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #111111;
+    }
+
+    .acc-modal-close {
+      background: #F4F4F4;
+      border: 1px solid #DDDDDD;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 1.3rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #333333;
+      transition: all 0.2s ease;
+    }
+
+    .acc-modal-close:hover {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .acc-modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .acc-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .acc-form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #222222;
+      letter-spacing: -0.01em;
+    }
+
+    .acc-form-input {
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #111111;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      color: #111111;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #FAFAFA;
+    }
+
+    .acc-form-input:focus {
+      background: #FFFFFF;
+      border-color: #111111;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .acc-form-select {
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 14px;
+      padding-right: 2.5rem;
+    }
+
+    /* File Dropzone */
+    .acc-file-dropzone {
+      position: relative;
+      border: 1px dashed #111111;
+      border-radius: 14px;
+      padding: 1.2rem 1rem;
+      background: #FAFAFA;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 110px;
+    }
+
+    .acc-file-dropzone:hover {
+      background: #F3F3F3;
+      border-color: #000000;
+    }
+
+    .acc-file-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .acc-dropzone-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+
+    .acc-dropzone-icon {
+      font-size: 1.6rem;
+      color: #333333;
+    }
+
+    .acc-dropzone-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .acc-dropzone-hint {
+      font-size: 0.75rem;
+      color: #777777;
+    }
+
+    .acc-dropzone-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .acc-preview-box {
+      width: 44px;
+      height: 44px;
+      background: #F4F4F4;
+      border: 1px solid #111111;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .acc-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .acc-preview-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #333333;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .acc-preview-remove {
+      background: #EEEEEE;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #555555;
+      transition: all 0.2s ease;
+    }
+
+    .acc-preview-remove:hover {
+      background: #FF3B30;
+      color: #FFFFFF;
+    }
+
+    .acc-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .acc-btn-cancel {
+      padding: 0.65rem 1.2rem;
+      border: 1px solid #DDDDDD;
+      background: #FFFFFF;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #444444;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .acc-btn-cancel:hover {
+      background: #F5F5F5;
+      border-color: #CCCCCC;
+      color: #111111;
+    }
+
+    .acc-btn-submit {
+      padding: 0.65rem 1.4rem;
+      border: 1px solid #111111;
+      background: #111111;
+      color: #FFFFFF;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .acc-btn-submit:hover {
+      background: #333333;
+      border-color: #333333;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Product Modal Card Extensions */
+    .acc-product-modal-card {
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .acc-modal-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .acc-modal-subtitle {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #777777;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .acc-form-textarea {
+      resize: vertical;
+      min-height: 80px;
+      line-height: 1.5;
+    }
+
+    .acc-form-row {
+      display: flex;
+      gap: 0.85rem;
+    }
+
+    .acc-flex-1 {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .acc-flex-2 {
+      flex: 1.6;
+      min-width: 0;
+    }
+
+    .acc-product-preview-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+    }
+
+    .acc-product-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Delete Button on Custom Products */
+    .acc-product-delete-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      line-height: 1;
+      color: #555555;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.2s ease;
+      z-index: 5;
+    }
+
+    .acc-product-card:hover .acc-product-delete-btn {
+      opacity: 1;
+    }
+
+    .acc-product-delete-btn:hover {
+      background: #E53935;
+      color: #FFFFFF;
+      border-color: #E53935;
+      transform: scale(1.1);
+    }
+
+    /* Products Display Layout Section */
+    .acc-products-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: all 0.3s ease;
+    }
+
+    /* Products Header Bar - compact title layout with category icon */
+    .acc-products-header {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      padding: 0.45rem 1rem 0.45rem 0.55rem;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #111111;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .acc-section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .acc-section-title-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .acc-title-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .acc-section-title {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    .acc-item-count-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #666666;
+      background: #F4F4F4;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #DDDDDD;
+      white-space: nowrap;
+    }
+
+    /* Product Cards Grid - compact reduced size */
+    .acc-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 185px));
+      gap: 1.1rem;
+    }
+
+    /* Product Card: Shows picture & price only (borderless luxury cards) */
+    .acc-product-card {
+      background: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.2s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .acc-product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .acc-product-img-wrap {
+      width: 100%;
+      height: 155px;
+      background: #F8F8F8;
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .acc-product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+
+    .acc-product-card:hover .acc-product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .acc-product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 2px 4px;
+    }
+
+    .acc-product-price {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.01em;
+    }
+
+    .acc-product-action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #111111;
+      color: #FFFFFF;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .acc-product-action-btn:hover {
+      background: #333333;
+      transform: scale(1.1);
+    }
+
+    /* Empty state if category has no products */
+    .acc-empty-products {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed #111111;
+      border-radius: 20px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .acc-empty-icon {
+      font-size: 2.2rem;
+      color: #888888;
+    }
+
+    .acc-empty-text {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      color: #111111;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .acc-empty-subtext {
+      font-size: 0.9rem;
+      color: #666666;
+    }
+
+    /* In-Page Right Side Selected Product Details Layout (Opens in the same page, shifting products) */
+    .acc-product-detail-panel {
+      display: none;
+      width: 380px;
+      min-width: 330px;
+      max-width: 410px;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 24px;
+      padding: 18px 20px 22px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+      flex-direction: column;
+      gap: 1.15rem;
+      position: sticky;
+      top: 90px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      flex-shrink: 0;
+      animation: panelFadeSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .acc-product-detail-panel.open {
+      display: flex;
+    }
+
+    @keyframes panelFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .acc-product-detail-panel::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .acc-product-detail-panel::-webkit-scrollbar-thumb {
+      background: #CCCCCC;
+      border-radius: 999px;
+    }
+
+    .acc-detail-panel-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #EEEEEE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .acc-detail-panel-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .acc-detail-panel-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888888;
+    }
+
+    .acc-detail-panel-heading {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.1;
+    }
+
+    .acc-detail-panel-close {
+      background: #F4F4F4;
+      border: 1px solid #111111;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #111111;
+      transition: all 0.2s ease;
+    }
+
+    .acc-detail-panel-close:hover {
+      background: #111111;
+      color: #FFFFFF;
+      transform: rotate(90deg);
+    }
+
+    .acc-detail-panel-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    /* Picture in Detail Panel */
+    .acc-detail-img-frame {
+      width: 100%;
+      height: 235px;
+      background: #F8F8F8;
+      border: 1px solid #111111;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .acc-detail-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .acc-detail-img-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Info Block: Title & Price */
+    .acc-detail-info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #EEEEEE;
+    }
+
+    .acc-detail-product-title {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.2;
+    }
+
+    .acc-detail-price-tag {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.01em;
+    }
+
+    /* Sections inside Detail Panel */
+    .acc-detail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .acc-detail-section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #666666;
+    }
+
+    .acc-detail-section-label i {
+      font-size: 0.8rem;
+    }
+
+    .acc-detail-desc-text {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #333333;
+      background: #FAFAFA;
+      border: 1px solid #EEEEEE;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    /* Product Link Styling */
+    .acc-detail-link-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #FAFAFA;
+      border: 1px solid #111111;
+      border-radius: 12px;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .acc-detail-raw-url {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #111111;
+      font-size: 0.85rem;
+      font-family: 'Plus Jakarta Sans', monospace, sans-serif;
+    }
+
+    .acc-detail-raw-url:hover .acc-detail-url-text {
+      text-decoration: underline;
+    }
+
+    .acc-detail-url-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .acc-detail-url-icon {
+      font-size: 0.75rem;
+      color: #777777;
+      flex-shrink: 0;
+    }
+
+    .acc-detail-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #111111;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .acc-detail-copy-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    .acc-detail-copy-btn.copied {
+      background: #2E7D32;
+      border-color: #2E7D32;
+      color: #FFFFFF;
+    }
+
+    .acc-detail-visit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #111111;
+      color: #FFFFFF;
+      text-decoration: none;
+      border: 1px solid #111111;
+      border-radius: 12px;
+      padding: 0.8rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .acc-detail-visit-btn:hover {
+      background: #333333;
+      border-color: #333333;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Highlight card when details panel is open for it - borderless subtle highlight */
+    .acc-product-card.active-selected {
+      border: none;
+      background: #F5F5F5;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 992px) {
+      .acc-main-area {
+        flex-direction: column;
+      }
+      .acc-product-detail-panel.open {
+        width: 100%;
+        max-width: 100%;
+        position: static;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Minimal Header -->
+  <header class="acc-header">
+    <a href="index.html" class="acc-brand">Trendora</a>
+    <a href="index.html" class="acc-back-btn">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Back</span>
+    </a>
+  </header>
+
+  <!-- Main Area with Left Side Menu -->
+  <main class="acc-main-area">
+    <aside class="acc-side-menu" id="accSideMenu">
+      <!-- Slide Collapse / Expand Toggle Arrow -->
+      <button type="button" class="acc-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Side Menu" title="Collapse / Expand Menu">
+        <i class="fa-solid fa-chevron-left" id="toggleArrowIcon"></i>
+      </button>
+
+      <!-- Top Pill: Category with Circular Avatar -->
+      <div class="acc-category-pill" title="Accessories">
+        <div class="acc-category-avatar">
+          <img src="assets/accessories.jpeg" alt="Accessories">
+        </div>
+        <span class="acc-category-label">Accessories</span>
+      </div>
+
+      <!-- Subcategories Stack -->
+      <div class="acc-subcat-list" id="subcatList">
+        <div class="acc-subcat-row active" data-subcat="necklaces" data-tooltip="Necklaces">
+          <div class="acc-subcat-box">
+            <img src="assets/necklace_icon.png" alt="Necklaces">
+          </div>
+          <span class="acc-subcat-label">Necklaces</span>
+        </div>
+
+        <div class="acc-subcat-row" data-subcat="earrings" data-tooltip="Earrings">
+          <div class="acc-subcat-box">
+            <img src="assets/earrings_icon.png" alt="Earrings">
+          </div>
+          <span class="acc-subcat-label">Earrings</span>
+        </div>
+
+        <div class="acc-subcat-row" data-subcat="watches" data-tooltip="Watches">
+          <div class="acc-subcat-box">
+            <img src="assets/watches_icon.png" alt="Watches">
+          </div>
+          <span class="acc-subcat-label">Watches</span>
+        </div>
+
+        <div class="acc-subcat-row" data-subcat="handbags" data-tooltip="Handbags">
+          <div class="acc-subcat-box">
+            <img src="assets/handbags_icon.png" alt="Handbags">
+          </div>
+          <span class="acc-subcat-label">Handbags</span>
+        </div>
+
+        <div class="acc-subcat-row" data-subcat="hats" data-tooltip="Hats">
+          <div class="acc-subcat-box">
+            <img src="assets/hats_icon.png" alt="Hats">
+          </div>
+          <span class="acc-subcat-label">Hats</span>
+        </div>
+      </div>
+
+      <!-- Side Menu Action Buttons -->
+      <div class="acc-side-actions">
+        <!-- Upload Product Button -->
+        <button type="button" class="acc-add-btn acc-upload-prod-sidebar-btn" id="sideAddProductBtn" title="Upload New Product">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Upload Product</span>
+        </button>
+
+        <!-- Add Option Button -->
+        <button type="button" class="acc-add-btn" id="openAddModalBtn" title="Add New Option Category">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add Option</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Product Display Layout Section -->
+    <section class="acc-products-area" id="productsArea">
+      <!-- Section Header -->
+      <div class="acc-products-header">
+        <div class="acc-section-title-wrap">
+          <div class="acc-section-title-icon-box">
+            <img src="assets/necklace_icon.png" alt="Necklaces" id="activeCategoryTitleIcon" class="acc-title-icon">
+          </div>
+          <h2 class="acc-section-title" id="activeCategoryTitle">Necklaces</h2>
+          <span class="acc-item-count-badge" id="productCountBadge">6 Items</span>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="acc-product-grid" id="productGrid">
+        <!-- Product cards will be dynamically rendered here -->
+      </div>
+    </section>
+
+    <!-- Selected Product Right Side In-Page Layout (Opens in the same page, shifting products) -->
+    <aside class="acc-product-detail-panel" id="productDetailPanel" aria-label="Selected Product Details">
+      <div class="acc-detail-panel-header">
+        <div class="acc-detail-panel-title-wrap">
+          <span class="acc-detail-panel-tag" id="drawerCategoryTag">Accessories</span>
+          <h3 class="acc-detail-panel-heading">Product Details</h3>
+        </div>
+        <button type="button" class="acc-detail-panel-close" id="closeDetailPanelBtn" aria-label="Close product details" title="Close Details">&times;</button>
+      </div>
+
+      <div class="acc-detail-panel-body">
+        <!-- 1. Picture -->
+        <div class="acc-detail-img-frame">
+          <img id="drawerProductImg" src="" alt="Product Picture">
+        </div>
+
+        <!-- Title & Price -->
+        <div class="acc-detail-info-block">
+          <h4 class="acc-detail-product-title" id="drawerProductTitle"></h4>
+          <div class="acc-detail-price-tag" id="drawerProductPrice"></div>
+        </div>
+
+        <!-- 2. Description -->
+        <div class="acc-detail-section">
+          <div class="acc-detail-section-label">
+            <i class="fa-solid fa-align-left"></i>
+            <span>Description</span>
+          </div>
+          <p class="acc-detail-desc-text" id="drawerProductDesc"></p>
+        </div>
+
+        <!-- 3. Link of the product -->
+        <div class="acc-detail-section">
+          <div class="acc-detail-section-label">
+            <i class="fa-solid fa-link"></i>
+            <span>Product Link</span>
+          </div>
+          <div class="acc-detail-link-box">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="acc-detail-raw-url" id="drawerProductRawUrl" title="Visit Product Link">
+              <span class="acc-detail-url-text" id="drawerProductUrlText">https://trendora.fashion/product/...</span>
+              <i class="fa-solid fa-arrow-up-right-from-square acc-detail-url-icon"></i>
+            </a>
+            <button type="button" class="acc-detail-copy-btn" id="drawerCopyBtn" title="Copy Link URL">
+              <i class="fa-regular fa-copy"></i>
+              <span id="copyBtnText">Copy</span>
+            </button>
+          </div>
+
+          <a href="#" target="_blank" rel="noopener noreferrer" class="acc-detail-visit-btn" id="drawerProductVisitBtn">
+            <span>Open Product Page</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal for Adding New Option -->
+  <div class="acc-modal-overlay" id="addOptionModal">
+    <div class="acc-modal-card">
+      <div class="acc-modal-header">
+        <h3 class="acc-modal-title">Add Option</h3>
+        <button type="button" class="acc-modal-close" id="closeAddModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="addOptionForm" class="acc-modal-form">
+        <!-- Option Name Input -->
+        <div class="acc-form-group">
+          <label for="newOptionName" class="acc-form-label">Side Menu Name</label>
+          <input 
+            type="text" 
+            id="newOptionName" 
+            class="acc-form-input" 
+            placeholder="e.g. Sunglasses, Belts, Scarves" 
+            required
+            maxlength="20"
+          >
+        </div>
+
+        <!-- Icon Picture Upload -->
+        <div class="acc-form-group">
+          <label class="acc-form-label">Icon Picture</label>
+          <div class="acc-file-dropzone" id="iconDropzone">
+            <input type="file" id="newOptionIcon" accept="image/png, image/jpeg, image/svg+xml, image/webp" class="acc-file-input">
+            <div class="acc-dropzone-content" id="dropzonePrompt">
+              <i class="fa-solid fa-cloud-arrow-up acc-dropzone-icon"></i>
+              <span class="acc-dropzone-text">Click or drop icon image</span>
+              <span class="acc-dropzone-hint">PNG, JPG, or SVG (transparent recommended)</span>
+            </div>
+            <div class="acc-dropzone-preview" id="dropzonePreview" style="display: none;">
+              <div class="acc-preview-box">
+                <img id="previewImg" src="" alt="Icon Preview">
+              </div>
+              <span class="acc-preview-name" id="previewFileName"></span>
+              <button type="button" class="acc-preview-remove" id="removePreviewBtn" title="Remove picture">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="acc-modal-actions">
+          <button type="button" class="acc-btn-cancel" id="cancelAddModalBtn">Cancel</button>
+          <button type="submit" class="acc-btn-submit">Add to Menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal for Adding New Product -->
+  <div class="acc-modal-overlay" id="addProductModal">
+    <div class="acc-modal-card acc-product-modal-card">
+      <div class="acc-modal-header">
+        <div class="acc-modal-title-wrap">
+          <h3 class="acc-modal-title">Add New Product</h3>
+          <span class="acc-modal-subtitle" id="addProductModalCategorySubtitle">Adding to Necklaces</span>
+        </div>
+        <button type="button" class="acc-modal-close" id="closeAddProductModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="addProductForm" class="acc-modal-form">
+        <!-- 1. Product Picture Upload -->
+        <div class="acc-form-group">
+          <label class="acc-form-label">Product Picture *</label>
+          <div class="acc-file-dropzone" id="prodPicDropzone">
+            <input type="file" id="newProductImage" accept="image/png, image/jpeg, image/webp" class="acc-file-input" required>
+            <div class="acc-dropzone-content" id="prodDropzonePrompt">
+              <i class="fa-solid fa-cloud-arrow-up acc-dropzone-icon"></i>
+              <span class="acc-dropzone-text">Click or drop product photo</span>
+              <span class="acc-dropzone-hint">PNG, JPG, or WebP</span>
+            </div>
+            <div class="acc-dropzone-preview" id="prodDropzonePreview" style="display: none;">
+              <div class="acc-preview-box acc-product-preview-box">
+                <img id="prodPreviewImg" src="" alt="Product Preview">
+              </div>
+              <span class="acc-preview-name" id="prodPreviewFileName"></span>
+              <button type="button" class="acc-preview-remove" id="removeProdPreviewBtn" title="Remove picture">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Product Category / Type -->
+        <div class="acc-form-group">
+          <label for="newProductCategory" class="acc-form-label">Category / Type *</label>
+          <select id="newProductCategory" class="acc-form-input acc-form-select" required>
+            <option value="necklaces">Necklaces</option>
+            <option value="earrings">Earrings</option>
+            <option value="watches">Watches</option>
+            <option value="handbags">Handbags</option>
+            <option value="hats">Hats</option>
+          </select>
+        </div>
+
+        <!-- 3. Product Title / Name -->
+        <div class="acc-form-group">
+          <label for="newProductTitle" class="acc-form-label">Product Name *</label>
+          <input 
+            type="text" 
+            id="newProductTitle" 
+            class="acc-form-input" 
+            placeholder="e.g. Celestial Freshwater Pearl Choker" 
+            required
+            maxlength="60"
+          >
+        </div>
+
+        <!-- 3. Price & Link -->
+        <div class="acc-form-row">
+          <div class="acc-form-group acc-flex-1">
+            <label for="newProductPrice" class="acc-form-label">Price *</label>
+            <input 
+              type="text" 
+              id="newProductPrice" 
+              class="acc-form-input" 
+              placeholder="$120.00" 
+              required
+              maxlength="20"
+            >
+          </div>
+          <div class="acc-form-group acc-flex-2">
+            <label for="newProductLink" class="acc-form-label">Product Link / URL *</label>
+            <input 
+              type="url" 
+              id="newProductLink" 
+              class="acc-form-input" 
+              placeholder="https://example.com/item" 
+              required
+            >
+          </div>
+        </div>
+
+        <!-- 4. Description -->
+        <div class="acc-form-group">
+          <label for="newProductDesc" class="acc-form-label">Description *</label>
+          <textarea 
+            id="newProductDesc" 
+            class="acc-form-input acc-form-textarea" 
+            placeholder="Describe the materials, craftsmanship, finish, dimensions, or styling notes..." 
+            rows="3" 
+            required
+            maxlength="400"
+          ></textarea>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="acc-modal-actions">
+          <button type="button" class="acc-btn-cancel" id="cancelAddProductModalBtn">Cancel</button>
+          <button type="submit" class="acc-btn-submit">Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // State & Selectors
+    const subcatList = document.getElementById('subcatList');
+    const modalOverlay = document.getElementById('addOptionModal');
+    const openAddModalBtn = document.getElementById('openAddModalBtn');
+    const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+    const cancelAddModalBtn = document.getElementById('cancelAddModalBtn');
+    const addOptionForm = document.getElementById('addOptionForm');
+    const newOptionName = document.getElementById('newOptionName');
+    const newOptionIcon = document.getElementById('newOptionIcon');
+    const dropzonePrompt = document.getElementById('dropzonePrompt');
+    const dropzonePreview = document.getElementById('dropzonePreview');
+    const previewImg = document.getElementById('previewImg');
+    const previewFileName = document.getElementById('previewFileName');
+    const removePreviewBtn = document.getElementById('removePreviewBtn');
+
+    let uploadedIconDataUrl = '';
+
+    // Open/Close Modal
+    function openModal() {
+      modalOverlay.classList.add('open');
+      newOptionName.focus();
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      resetForm();
+    }
+
+    function resetForm() {
+      addOptionForm.reset();
+      uploadedIconDataUrl = '';
+      previewImg.src = '';
+      previewFileName.textContent = '';
+      dropzonePrompt.style.display = 'flex';
+      dropzonePreview.style.display = 'none';
+    }
+
+    openAddModalBtn.addEventListener('click', openModal);
+    closeAddModalBtn.addEventListener('click', closeModal);
+    cancelAddModalBtn.addEventListener('click', closeModal);
+
+    // Product Modal State & Selectors
+    const addProductModal = document.getElementById('addProductModal');
+    const openAddProductModalBtn = document.getElementById('openAddProductModalBtn');
+    const closeAddProductModalBtn = document.getElementById('closeAddProductModalBtn');
+    const cancelAddProductModalBtn = document.getElementById('cancelAddProductModalBtn');
+    const addProductForm = document.getElementById('addProductForm');
+    const addProductModalCategorySubtitle = document.getElementById('addProductModalCategorySubtitle');
+    const newProductCategory = document.getElementById('newProductCategory');
+    const newProductImage = document.getElementById('newProductImage');
+    const newProductTitle = document.getElementById('newProductTitle');
+    const newProductPrice = document.getElementById('newProductPrice');
+    const newProductLink = document.getElementById('newProductLink');
+    const newProductDesc = document.getElementById('newProductDesc');
+    const prodDropzonePrompt = document.getElementById('prodDropzonePrompt');
+    const prodDropzonePreview = document.getElementById('prodDropzonePreview');
+    const prodPreviewImg = document.getElementById('prodPreviewImg');
+    const prodPreviewFileName = document.getElementById('prodPreviewFileName');
+    const removeProdPreviewBtn = document.getElementById('removeProdPreviewBtn');
+
+    let uploadedProductImgDataUrl = '';
+
+    function populateProductCategoryOptions(selectedKey) {
+      if (!newProductCategory) return;
+
+      const baseOptions = [
+        { key: 'necklaces', name: 'Necklaces' },
+        { key: 'earrings', name: 'Earrings' },
+        { key: 'watches', name: 'Watches' },
+        { key: 'handbags', name: 'Handbags' },
+        { key: 'hats', name: 'Hats' }
+      ];
+
+      const customOptions = JSON.parse(localStorage.getItem('trendora_custom_categories') || '[]');
+      const allOptions = [...baseOptions, ...customOptions.map(c => ({ key: c.slug, name: c.name }))];
+
+      newProductCategory.innerHTML = allOptions.map(opt => `
+        <option value="${opt.key}" ${opt.key === selectedKey ? 'selected' : ''}>${opt.name}</option>
+      `).join('');
+    }
+
+    function openProductModal() {
+      populateProductCategoryOptions(currentCategoryKey);
+      if (addProductModalCategorySubtitle) {
+        addProductModalCategorySubtitle.textContent = `Adding to ${currentCategoryDisplayName}`;
+      }
+      addProductModal.classList.add('open');
+      newProductTitle.focus();
+    }
+
+    if (newProductCategory) {
+      newProductCategory.addEventListener('change', () => {
+        const selectedOption = newProductCategory.options[newProductCategory.selectedIndex];
+        if (addProductModalCategorySubtitle && selectedOption) {
+          addProductModalCategorySubtitle.textContent = `Adding to ${selectedOption.text}`;
+        }
+      });
+    }
+
+    function closeProductModal() {
+      addProductModal.classList.remove('open');
+      resetProductForm();
+    }
+
+    function resetProductForm() {
+      addProductForm.reset();
+      uploadedProductImgDataUrl = '';
+      prodPreviewImg.src = '';
+      prodPreviewFileName.textContent = '';
+      prodDropzonePrompt.style.display = 'flex';
+      prodDropzonePreview.style.display = 'none';
+    }
+
+    const sideAddProductBtn = document.getElementById('sideAddProductBtn');
+    if (sideAddProductBtn) {
+      sideAddProductBtn.addEventListener('click', openProductModal);
+    }
+
+    if (openAddProductModalBtn) {
+      openAddProductModalBtn.addEventListener('click', openProductModal);
+    }
+    if (closeAddProductModalBtn) {
+      closeAddProductModalBtn.addEventListener('click', closeProductModal);
+    }
+    if (cancelAddProductModalBtn) {
+      cancelAddProductModalBtn.addEventListener('click', closeProductModal);
+    }
+
+    addProductModal.addEventListener('click', (e) => {
+      if (e.target === addProductModal) closeProductModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modalOverlay.classList.contains('open')) closeModal();
+        if (addProductModal.classList.contains('open')) closeProductModal();
+      }
+    });
+
+    // Handle File Upload and Preview for Add Option Modal
+    newOptionIcon.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          uploadedIconDataUrl = event.target.result;
+          previewImg.src = uploadedIconDataUrl;
+          previewFileName.textContent = file.name;
+          dropzonePrompt.style.display = 'none';
+          dropzonePreview.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    removePreviewBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      newOptionIcon.value = '';
+      uploadedIconDataUrl = '';
+      previewImg.src = '';
+      previewFileName.textContent = '';
+      dropzonePrompt.style.display = 'flex';
+      dropzonePreview.style.display = 'none';
+    });
+
+    // Handle File Upload and Preview for Add Product Modal
+    newProductImage.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          uploadedProductImgDataUrl = event.target.result;
+          prodPreviewImg.src = uploadedProductImgDataUrl;
+          prodPreviewFileName.textContent = file.name;
+          prodDropzonePrompt.style.display = 'none';
+          prodDropzonePreview.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    removeProdPreviewBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      newProductImage.value = '';
+      uploadedProductImgDataUrl = '';
+      prodPreviewImg.src = '';
+      prodPreviewFileName.textContent = '';
+      prodDropzonePrompt.style.display = 'flex';
+      prodDropzonePreview.style.display = 'none';
+    });
+
+    // Delegated click event for active selection, category switching & custom item deletion
+    subcatList.addEventListener('click', (e) => {
+      const deleteBtn = e.target.closest('.acc-subcat-delete');
+      if (deleteBtn) {
+        e.stopPropagation();
+        const row = deleteBtn.closest('.acc-subcat-row');
+        const slug = row.dataset.subcat;
+        deleteCustomOption(slug);
+        row.remove();
+        return;
+      }
+
+      const row = e.target.closest('.acc-subcat-row');
+      if (row) {
+        document.querySelectorAll('.acc-subcat-row').forEach(r => r.classList.remove('active'));
+        row.classList.add('active');
+
+        const slug = row.dataset.subcat;
+        const labelEl = row.querySelector('.acc-subcat-label');
+        const name = row.dataset.tooltip || (labelEl ? labelEl.textContent : 'Products');
+        const iconImg = row.querySelector('.acc-subcat-box img');
+        const iconSrc = iconImg ? iconImg.src : '';
+        renderCategoryProducts(slug, name, iconSrc);
+      }
+    });
+
+    // Create and render option row
+    function renderOptionRow({ name, slug, iconSrc, isCustom = false }) {
+      const row = document.createElement('div');
+      row.className = 'acc-subcat-row';
+      row.dataset.subcat = slug;
+      row.dataset.tooltip = name;
+
+      row.innerHTML = `
+        <div class="acc-subcat-box">
+          ${iconSrc ? `<img src="${iconSrc}" alt="${name}">` : ''}
+        </div>
+        <span class="acc-subcat-label">${name}</span>
+        ${isCustom ? `<button type="button" class="acc-subcat-delete" title="Delete ${name}">&times;</button>` : ''}
+      `;
+
+      subcatList.appendChild(row);
+    }
+
+    // Sidebar Slide Toggle
+    const accSideMenu = document.getElementById('accSideMenu');
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+
+    sidebarToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      accSideMenu.classList.toggle('collapsed');
+      const isCollapsed = accSideMenu.classList.contains('collapsed');
+      sidebarToggleBtn.setAttribute('title', isCollapsed ? 'Expand Menu' : 'Collapse Menu');
+      sidebarToggleBtn.setAttribute('aria-expanded', !isCollapsed);
+    });
+
+    // Products Data (Card shows ONLY Picture & Price; side layout reveals Title, Description, Link, Price & Picture)
+    const PRODUCTS_DATA = {
+      necklaces: [
+        {
+          title: 'Celestial Pearl & Gold Choker',
+          price: '$120.00',
+          image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
+          description: 'Handcrafted in 18k gold vermeil featuring a luminous freshwater pearl pendant on a delicate chain. Finished with an adjustable lobster clasp for effortless everyday elegance.',
+          link: 'https://trendora.fashion/products/necklaces/celestial-pearl-choker'
+        },
+        {
+          title: 'Luminous Solitaire Diamond Pendant',
+          price: '$95.00',
+          image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80',
+          description: 'A brilliant-cut solitaire bezel set on an ultra-fine sterling silver link chain. Minimalist luxury crafted for daily wear and seamless layered styling.',
+          link: 'https://trendora.fashion/products/necklaces/luminous-diamond-pendant'
+        },
+        {
+          title: 'Sovereign Herringbone Flat Chain',
+          price: '$160.00',
+          image: 'https://images.unsplash.com/photo-1611591475878-5a21df26ef48?auto=format&fit=crop&w=600&q=80',
+          description: 'Sleek, high-polish herringbone chain crafted in solid 14k Italian gold plating. Lies fluidly flat against the collarbone with liquid-like drape and shine.',
+          link: 'https://trendora.fashion/products/necklaces/sovereign-herringbone-chain'
+        },
+        {
+          title: 'Petite Paperclip Layering Necklace',
+          price: '$75.00',
+          image: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80',
+          description: 'Modern elongated oval links in lustrous gold finish. Perfect as an everyday standalone staple or as the anchor piece in an effortless necklace stack.',
+          link: 'https://trendora.fashion/products/necklaces/petite-paperclip-necklace'
+        },
+        {
+          title: 'Vintage Medallion Roman Amulet',
+          price: '$110.00',
+          image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
+          description: 'Embossed celestial coin amulet inspired by Roman antiquity, suspended on a textured rope chain with an artisanal antique gold patina finish.',
+          link: 'https://trendora.fashion/products/necklaces/vintage-medallion-amulet'
+        },
+        {
+          title: 'Cascading Emerald Droplet Necklace',
+          price: '$145.00',
+          image: 'https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?auto=format&fit=crop&w=600&q=80',
+          description: 'Features faceted emerald-cut droplets framed in recycled yellow gold, designed to catch and refract ambient light from every subtle movement.',
+          link: 'https://trendora.fashion/products/necklaces/cascading-emerald-droplet'
+        }
+      ],
+      earrings: [
+        {
+          title: 'Baroque Pearl Molten Huggie Drops',
+          price: '$68.00',
+          image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80',
+          description: 'Natural baroque freshwater pearls suspended from organic molten gold huggie hoops. Each pearl boasts unique organic contours and pearlescent luster.',
+          link: 'https://trendora.fashion/products/earrings/baroque-pearl-drops'
+        },
+        {
+          title: 'Solitaire Diamond Pavé Studs',
+          price: '$180.00',
+          image: 'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=600&q=80',
+          description: 'Glistening pavé halo encasing brilliant-cut stones set in platinum-plated sterling silver with secure butterfly scroll backs.',
+          link: 'https://trendora.fashion/products/earrings/solitaire-pave-studs'
+        },
+        {
+          title: 'Sculptural Bold Gold Hoop Earrings',
+          price: '$115.00',
+          image: 'https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?auto=format&fit=crop&w=600&q=80',
+          description: 'Chunky yet hollow, ultra-lightweight architectural tube hoops finished in high-polish 18k gold vermeil for all-day effortless elegance.',
+          link: 'https://trendora.fashion/products/earrings/sculptural-gold-hoops'
+        },
+        {
+          title: 'Draped Chandelier Crystal Earrings',
+          price: '$85.00',
+          image: 'https://images.unsplash.com/photo-1629224316810-9d8805b95e76?auto=format&fit=crop&w=600&q=80',
+          description: 'Cascading tiered crystals with faceted prism drops that reflect candlelight and ballroom ambiance, made for memorable evening galas.',
+          link: 'https://trendora.fashion/products/earrings/draped-chandelier-earrings'
+        }
+      ],
+      watches: [
+        {
+          title: 'Classic Onyx Noir Minimalist Watch',
+          price: '$290.00',
+          image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80',
+          description: 'Obsidian black matte dial paired with a supple Italian calfskin strap and Swiss quartz movement, protected by scratch-resistant sapphire crystal glass.',
+          link: 'https://trendora.fashion/products/watches/classic-onyx-noir'
+        },
+        {
+          title: 'Monogram Champagne Mesh Chronograph',
+          price: '$210.00',
+          image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80',
+          description: 'Brushed champagne dial accented with slim rose gold indices and an adjustable stainless steel Milanese magnetic mesh band.',
+          link: 'https://trendora.fashion/products/watches/monogram-mesh-gold'
+        },
+        {
+          title: 'Aviator Open-Heart Chronometer',
+          price: '$340.00',
+          image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
+          description: 'Precision automatic mechanical movement with 42-hour power reserve, luminous sword hands, and an exhibition skeleton caseback.',
+          link: 'https://trendora.fashion/products/watches/aviator-chronometer'
+        },
+        {
+          title: 'Heritage Sunray Silver Datepiece',
+          price: '$260.00',
+          image: 'https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=600&q=80',
+          description: 'Timeless sunray silver dial with a date aperture at 3 o\'clock and a hand-polished five-link stainless steel deployment bracelet.',
+          link: 'https://trendora.fashion/products/watches/heritage-silver-datepiece'
+        }
+      ],
+      handbags: [
+        {
+          title: 'Le Petit Croc-Embossed Baguette',
+          price: '$320.00',
+          image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
+          description: 'Structured 90s silhouette fashioned from crocodile-embossed genuine leather with polished brass hardware and removable shoulder strap.',
+          link: 'https://trendora.fashion/products/handbags/le-petit-baguette'
+        },
+        {
+          title: 'Artisanal Woven Calfskin Day Tote',
+          price: '$410.00',
+          image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80',
+          description: 'Spacious everyday shopper meticulously woven by hand from buttery soft calfskin, accompanied by a matching interior zip pouch.',
+          link: 'https://trendora.fashion/products/handbags/woven-calfskin-tote'
+        },
+        {
+          title: 'Minimalist Saddle Crossbody Bag',
+          price: '$280.00',
+          image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80',
+          description: 'Sculpted curves with a magnetic flap closure and understated foil-stamped branding, lined in plush microsuede with interior card pockets.',
+          link: 'https://trendora.fashion/products/handbags/minimalist-saddle-crossbody'
+        },
+        {
+          title: 'Quilted Lambskin Evening Chain Clutch',
+          price: '$240.00',
+          image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=600&q=80',
+          description: 'Diamond quilt-stitched lambskin with an intertwined gold chain strap that can be doubled for shoulder carry or tucked inside as a clutch.',
+          link: 'https://trendora.fashion/products/handbags/quilted-lambskin-clutch'
+        }
+      ],
+      hats: [
+        {
+          title: 'Parisian Structured Wool Felt Fedora',
+          price: '$90.00',
+          image: 'https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?auto=format&fit=crop&w=600&q=80',
+          description: '100% Australian wool felt fedora featuring a pinched crown, wide flat brim, and tonal grosgrain ribbon band with subtle brass pin detail.',
+          link: 'https://trendora.fashion/products/hats/parisian-wool-fedora'
+        },
+        {
+          title: 'Raffia Straw Wide-Brim Sun Hat',
+          price: '$75.00',
+          image: 'https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=600&q=80',
+          description: 'Hand-braided natural Madagascar raffia with UPF 50+ sun protection, finished with an inner moisture-wicking band and delicate tie ribbon.',
+          link: 'https://trendora.fashion/products/hats/raffia-straw-sun-hat'
+        },
+        {
+          title: 'Monogram Jacquard Reversible Bucket Hat',
+          price: '$60.00',
+          image: 'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=600&q=80',
+          description: 'Reversible silhouette woven from dense cotton jacquard on one side and water-repellent nylon on the reverse for versatile streetwear flair.',
+          link: 'https://trendora.fashion/products/hats/monogram-bucket-hat'
+        },
+        {
+          title: 'Mongolian Ribbed Cashmere Beanie',
+          price: '$85.00',
+          image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80',
+          description: 'Spun from pure two-ply Mongolian cashmere for featherlight warmth, textured ribbed knit elasticity, and a classic foldover cuff.',
+          link: 'https://trendora.fashion/products/hats/cashmere-ribbed-beanie'
+        }
+      ]
+    };
+
+    const productGrid = document.getElementById('productGrid');
+    const activeCategoryTitle = document.getElementById('activeCategoryTitle');
+    const activeCategoryTitleIcon = document.getElementById('activeCategoryTitleIcon');
+    const productCountBadge = document.getElementById('productCountBadge');
+
+    const CATEGORY_DEFAULT_ICONS = {
+      necklaces: 'assets/necklace_icon.png',
+      earrings: 'assets/earrings_icon.png',
+      watches: 'assets/watches_icon.png',
+      handbags: 'assets/handbags_icon.png',
+      hats: 'assets/hats_icon.png'
+    };
+
+    // In-Page Right Side Selected Product Details Panel Selectors
+    const productDetailPanel = document.getElementById('productDetailPanel');
+    const closeDetailPanelBtn = document.getElementById('closeDetailPanelBtn');
+    const drawerCategoryTag = document.getElementById('drawerCategoryTag');
+    const drawerProductImg = document.getElementById('drawerProductImg');
+    const drawerProductTitle = document.getElementById('drawerProductTitle');
+    const drawerProductPrice = document.getElementById('drawerProductPrice');
+    const drawerProductDesc = document.getElementById('drawerProductDesc');
+    const drawerProductRawUrl = document.getElementById('drawerProductRawUrl');
+    const drawerProductUrlText = document.getElementById('drawerProductUrlText');
+    const drawerProductVisitBtn = document.getElementById('drawerProductVisitBtn');
+    const drawerCopyBtn = document.getElementById('drawerCopyBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+
+    let currentCategoryKey = 'necklaces';
+    let currentCategoryProducts = [];
+    let currentCategoryDisplayName = 'Necklaces';
+
+    // Helpers to manage custom products in localStorage
+    function getCustomProducts() {
+      try {
+        return JSON.parse(localStorage.getItem('trendora_custom_products') || '{}');
+      } catch(e) {
+        return {};
+      }
+    }
+
+    function saveCustomProducts(data) {
+      localStorage.setItem('trendora_custom_products', JSON.stringify(data));
+    }
+
+    function renderCategoryProducts(categoryKey, categoryDisplayName, categoryIconSrc) {
+      if (!productGrid) return;
+
+      currentCategoryKey = categoryKey || 'necklaces';
+      currentCategoryDisplayName = categoryDisplayName || 'Necklaces';
+      activeCategoryTitle.textContent = currentCategoryDisplayName;
+
+      // Update category icon in title layout (defaults to necklace icon)
+      if (activeCategoryTitleIcon) {
+        const iconSrc = categoryIconSrc || CATEGORY_DEFAULT_ICONS[currentCategoryKey] || 'assets/necklace_icon.png';
+        activeCategoryTitleIcon.src = iconSrc;
+        activeCategoryTitleIcon.alt = currentCategoryDisplayName;
+      }
+      
+      const baseItems = PRODUCTS_DATA[categoryKey] || [];
+      const customMap = getCustomProducts();
+      const customItems = (customMap[categoryKey] || []).map(p => ({ ...p, isCustom: true }));
+      const items = [...customItems, ...baseItems];
+      currentCategoryProducts = items;
+      productCountBadge.textContent = `${items.length} ${items.length === 1 ? 'Item' : 'Items'}`;
+
+      // Close in-page detail panel when changing category
+      closeProductDetailPanel();
+
+      if (items.length === 0) {
+        productGrid.innerHTML = `
+          <div class="acc-empty-products">
+            <i class="fa-solid fa-gem acc-empty-icon"></i>
+            <div class="acc-empty-text">No products in ${currentCategoryDisplayName} yet</div>
+            <div class="acc-empty-subtext">Check back soon for new arrivals in this collection.</div>
+          </div>
+        `;
+        return;
+      }
+
+      // Card displays ONLY picture and price (strictly no border, no description on card)
+      productGrid.innerHTML = items.map((product, idx) => `
+        <div class="acc-product-card" data-index="${idx}" title="Click to view details in side panel">
+          ${product.isCustom ? `<button type="button" class="acc-product-delete-btn" data-custom-id="${product.id}" title="Delete this product">&times;</button>` : ''}
+          <div class="acc-product-img-wrap">
+            <img src="${product.image}" alt="${product.title || currentCategoryDisplayName}" loading="lazy">
+          </div>
+          <div class="acc-product-meta">
+            <span class="acc-product-price">${product.price}</span>
+            <button type="button" class="acc-product-action-btn" title="View Details on Right Side">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Open Selected Product In-Page Side Panel (Shifts products and displays details on the right)
+    function openProductDetailPanel(product, categoryName) {
+      if (!product || !productDetailPanel) return;
+
+      drawerCategoryTag.textContent = categoryName || 'Accessories';
+      drawerProductImg.src = product.image;
+      drawerProductImg.alt = product.title || `${categoryName} Item`;
+      drawerProductTitle.textContent = product.title || `${categoryName} Item`;
+      drawerProductPrice.textContent = product.price;
+      drawerProductDesc.textContent = product.description || 'Exquisitely crafted accessory designed with modern luxury aesthetics, premium materials, and timeless sophistication.';
+
+      const url = product.link || 'https://trendora.fashion/products';
+      drawerProductRawUrl.href = url;
+      drawerProductUrlText.textContent = url;
+      drawerProductVisitBtn.href = url;
+
+      // Reset copy button state
+      copyBtnText.textContent = 'Copy';
+      drawerCopyBtn.classList.remove('copied');
+
+      // Open the in-page side panel (shifts the product grid)
+      productDetailPanel.classList.add('open');
+    }
+
+    // Close In-Page Side Panel (Expands product grid back to full width)
+    function closeProductDetailPanel() {
+      if (productDetailPanel) {
+        productDetailPanel.classList.remove('open');
+      }
+      document.querySelectorAll('.acc-product-card').forEach(c => c.classList.remove('active-selected'));
+    }
+
+    // Event listener: Click product card or delete button
+    productGrid.addEventListener('click', (e) => {
+      // Check if delete button on custom product was clicked
+      const deleteBtn = e.target.closest('.acc-product-delete-btn');
+      if (deleteBtn) {
+        e.stopPropagation();
+        const prodId = deleteBtn.dataset.customId;
+        const customMap = getCustomProducts();
+        if (customMap[currentCategoryKey]) {
+          customMap[currentCategoryKey] = customMap[currentCategoryKey].filter(p => p.id !== prodId);
+          saveCustomProducts(customMap);
+        }
+        closeProductDetailPanel();
+        renderCategoryProducts(currentCategoryKey, currentCategoryDisplayName);
+        return;
+      }
+
+      const card = e.target.closest('.acc-product-card');
+      if (!card) return;
+
+      const idx = parseInt(card.dataset.index, 10);
+      const product = currentCategoryProducts[idx];
+      if (product) {
+        document.querySelectorAll('.acc-product-card').forEach(c => c.classList.remove('active-selected'));
+        card.classList.add('active-selected');
+        openProductDetailPanel(product, currentCategoryDisplayName);
+      }
+    });
+
+    // Close in-page detail panel button
+    if (closeDetailPanelBtn) {
+      closeDetailPanelBtn.addEventListener('click', closeProductDetailPanel);
+    }
+
+    // Copy link button handler with clipboard fallback
+    if (drawerCopyBtn) {
+      drawerCopyBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const url = drawerProductRawUrl.href;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            throw new Error('Fallback needed');
+          }
+        } catch (err) {
+          const input = document.createElement('input');
+          input.value = url;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+        }
+        copyBtnText.textContent = 'Copied!';
+        drawerCopyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy';
+          drawerCopyBtn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Close in-page panel on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && productDetailPanel && productDetailPanel.classList.contains('open')) {
+        closeProductDetailPanel();
+      }
+    });
+
+    // Handle Add Product Form Submit
+    addProductForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!uploadedProductImgDataUrl) {
+        alert('Please select or upload a product picture.');
+        return;
+      }
+
+      let price = newProductPrice.value.trim();
+      if (!price.startsWith('$')) {
+        price = '$' + price;
+      }
+
+      let link = newProductLink.value.trim();
+      if (link && !link.startsWith('http://') && !link.startsWith('https://')) {
+        link = 'https://' + link;
+      }
+
+      const targetCategoryKey = newProductCategory ? (newProductCategory.value || currentCategoryKey) : currentCategoryKey;
+      const selectedOption = newProductCategory && newProductCategory.options[newProductCategory.selectedIndex];
+      const targetCategoryDisplayName = selectedOption ? selectedOption.text : currentCategoryDisplayName;
+
+      const newProduct = {
+        id: 'prod_' + Date.now(),
+        title: newProductTitle.value.trim() || `${targetCategoryDisplayName} Item`,
+        price: price,
+        image: uploadedProductImgDataUrl,
+        description: newProductDesc.value.trim() || 'Handcrafted accessory designed with modern luxury aesthetics, premium materials, and timeless sophistication.',
+        link: link || 'https://trendora.fashion/products',
+        isCustom: true
+      };
+
+      // Save to localStorage under chosen category
+      const customMap = getCustomProducts();
+      if (!customMap[targetCategoryKey]) {
+        customMap[targetCategoryKey] = [];
+      }
+      customMap[targetCategoryKey].unshift(newProduct);
+      saveCustomProducts(customMap);
+
+      // Switch active category in sidebar/options list
+      let targetRowIcon = '';
+      document.querySelectorAll('.acc-subcat-row').forEach(r => {
+        const matches = r.dataset.subcat === targetCategoryKey;
+        r.classList.toggle('active', matches);
+        if (matches) {
+          const img = r.querySelector('.acc-subcat-box img');
+          if (img) targetRowIcon = img.src;
+        }
+      });
+
+      // Re-render chosen category
+      renderCategoryProducts(targetCategoryKey, targetCategoryDisplayName, targetRowIcon);
+
+      // Automatically select and highlight the newly added product
+      const firstCard = productGrid.querySelector('.acc-product-card');
+      if (firstCard) {
+        firstCard.classList.add('active-selected');
+        openProductDetailPanel(newProduct, targetCategoryDisplayName);
+      }
+
+      closeProductModal();
+    });
+
+    // Handle Form Submit
+    addOptionForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = newOptionName.value.trim();
+      if (!name) return;
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now();
+      const iconSrc = uploadedIconDataUrl;
+
+      // Save to localStorage
+      const customOptions = JSON.parse(localStorage.getItem('trendora_custom_categories') || '[]');
+      customOptions.push({ name, slug, iconSrc });
+      localStorage.setItem('trendora_custom_categories', JSON.stringify(customOptions));
+
+      // Render into side menu
+      renderOptionRow({ name, slug, iconSrc, isCustom: true });
+
+      // Automatically select the new option and render its layout
+      document.querySelectorAll('.acc-subcat-row').forEach(r => r.classList.remove('active'));
+      const addedRow = subcatList.querySelector(`[data-subcat="${slug}"]`);
+      if (addedRow) addedRow.classList.add('active');
+
+      renderCategoryProducts(slug, name, iconSrc);
+
+      closeModal();
+    });
+
+    // Delete custom option from localStorage
+    function deleteCustomOption(slug) {
+      let customOptions = JSON.parse(localStorage.getItem('trendora_custom_categories') || '[]');
+      customOptions = customOptions.filter(item => item.slug !== slug);
+      localStorage.setItem('trendora_custom_categories', JSON.stringify(customOptions));
+
+      // If active row was deleted, reset to necklaces
+      const activeRow = subcatList.querySelector('.acc-subcat-row.active');
+      if (!activeRow || activeRow.dataset.subcat === slug) {
+        const firstRow = subcatList.querySelector('.acc-subcat-row');
+        if (firstRow) {
+          firstRow.classList.add('active');
+          const firstImg = firstRow.querySelector('.acc-subcat-box img');
+          renderCategoryProducts(firstRow.dataset.subcat, firstRow.dataset.tooltip, firstImg ? firstImg.src : '');
+        }
+      }
+    }
+
+    // Load custom options on startup
+    function loadSavedCustomOptions() {
+      const customOptions = JSON.parse(localStorage.getItem('trendora_custom_categories') || '[]');
+      customOptions.forEach(opt => renderOptionRow({ ...opt, isCustom: true }));
+    }
+
+    loadSavedCustomOptions();
+
+    // Initial render for default active category (Necklaces)
+    renderCategoryProducts('necklaces', 'Necklaces', 'assets/necklace_icon.png');
+  </script>
+
+</body>
+</html>

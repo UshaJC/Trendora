@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmatics — Trendora</title>
+  
+  <!-- Google Fonts: Cormorant Garamond, Cinzel, Italiana, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="category-layout.css">
+</head>
+<body>
+
+  <!-- Top Minimal Header -->
+  <header class="acc-header">
+    <a href="index.html" class="acc-brand">Trendora</a>
+    <a href="index.html" class="acc-back-btn">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Back</span>
+    </a>
+  </header>
+
+  <!-- Main Area with Left Side Menu -->
+  <main class="acc-main-area">
+    <aside class="acc-side-menu" id="accSideMenu">
+      <!-- Slide Collapse / Expand Toggle Arrow -->
+      <button type="button" class="acc-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Side Menu" title="Collapse / Expand Menu">
+        <i class="fa-solid fa-chevron-left" id="toggleArrowIcon"></i>
+      </button>
+
+      <!-- Top Pill: Category with Circular Avatar -->
+      <div class="acc-category-pill" title="Cosmatics">
+        <div class="acc-category-avatar">
+          <img src="assets/cosmatics.jpeg" alt="Cosmatics">
+        </div>
+        <span class="acc-category-label">Cosmatics</span>
+      </div>
+
+      <!-- Subcategories Stack (Empty: user will upload subcategories via Add Option) -->
+      <div class="acc-subcat-list" id="subcatList"></div>
+
+      <!-- Side Menu Action Buttons -->
+      <div class="acc-side-actions">
+        <!-- Upload Product Button -->
+        <button type="button" class="acc-add-btn acc-upload-prod-sidebar-btn" id="sideAddProductBtn" title="Upload New Product">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Upload Product</span>
+        </button>
+
+        <!-- Add Option Button -->
+        <button type="button" class="acc-add-btn" id="openAddModalBtn" title="Add New Option Category">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add Option</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Product Display Layout Section -->
+    <section class="acc-products-area" id="productsArea">
+      <!-- Section Header -->
+      <div class="acc-products-header">
+        <div class="acc-section-title-wrap">
+          <div class="acc-section-title-icon-box">
+            <img src="assets/cosmatics.jpeg" alt="Cosmatics" id="activeCategoryTitleIcon" class="acc-title-icon">
+          </div>
+          <h2 class="acc-section-title" id="activeCategoryTitle">Cosmatics</h2>
+          <span class="acc-item-count-badge" id="productCountBadge">0 Items</span>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="acc-product-grid" id="productGrid">
+        <!-- Product cards will be dynamically rendered here -->
+      </div>
+    </section>
+
+    <!-- Selected Product Right Side In-Page Layout (Opens in the same page, shifting products) -->
+    <aside class="acc-product-detail-panel" id="productDetailPanel" aria-label="Selected Product Details">
+      <div class="acc-detail-panel-header">
+        <div class="acc-detail-panel-title-wrap">
+          <span class="acc-detail-panel-tag" id="drawerCategoryTag">Cosmatics</span>
+          <h3 class="acc-detail-panel-heading">Product Details</h3>
+        </div>
+        <button type="button" class="acc-detail-panel-close" id="closeDetailPanelBtn" aria-label="Close product details" title="Close Details">&times;</button>
+      </div>
+
+      <div class="acc-detail-panel-body">
+        <!-- 1. Picture -->
+        <div class="acc-detail-img-frame">
+          <img id="drawerProductImg" src="" alt="Product Picture">
+        </div>
+
+        <!-- Title & Price -->
+        <div class="acc-detail-info-block">
+          <h4 class="acc-detail-product-title" id="drawerProductTitle"></h4>
+          <div class="acc-detail-price-tag" id="drawerProductPrice"></div>
+        </div>
+
+        <!-- 2. Description -->
+        <div class="acc-detail-section">
+          <div class="acc-detail-section-label">
+            <i class="fa-solid fa-align-left"></i>
+            <span>Description</span>
+          </div>
+          <p class="acc-detail-desc-text" id="drawerProductDesc"></p>
+        </div>
+
+        <!-- 3. Link of the product -->
+        <div class="acc-detail-section">
+          <div class="acc-detail-section-label">
+            <i class="fa-solid fa-link"></i>
+            <span>Product Link</span>
+          </div>
+          <div class="acc-detail-link-box">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="acc-detail-raw-url" id="drawerProductRawUrl" title="Visit Product Link">
+              <span class="acc-detail-url-text" id="drawerProductUrlText">https://trendora.fashion/product/...</span>
+              <i class="fa-solid fa-arrow-up-right-from-square acc-detail-url-icon"></i>
+            </a>
+            <button type="button" class="acc-detail-copy-btn" id="drawerCopyBtn" title="Copy Link URL">
+              <i class="fa-regular fa-copy"></i>
+              <span id="copyBtnText">Copy</span>
+            </button>
+          </div>
+
+          <a href="#" target="_blank" rel="noopener noreferrer" class="acc-detail-visit-btn" id="drawerProductVisitBtn">
+            <span>Open Product Page</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal for Adding New Option -->
+  <div class="acc-modal-overlay" id="addOptionModal">
+    <div class="acc-modal-card">
+      <div class="acc-modal-header">
+        <h3 class="acc-modal-title">Add Option</h3>
+        <button type="button" class="acc-modal-close" id="closeAddModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="addOptionForm" class="acc-modal-form">
+        <!-- Option Name Input -->
+        <div class="acc-form-group">
+          <label for="newOptionName" class="acc-form-label">Side Menu Name</label>
+          <input 
+            type="text" 
+            id="newOptionName" 
+            class="acc-form-input" 
+            placeholder="e.g. Classic, Modern, Vintage" 
+            required
+            maxlength="20"
+          >
+        </div>
+
+        <!-- Icon Picture Upload -->
+        <div class="acc-form-group">
+          <label class="acc-form-label">Icon Picture</label>
+          <div class="acc-file-dropzone" id="iconDropzone">
+            <input type="file" id="newOptionIcon" accept="image/png, image/jpeg, image/svg+xml, image/webp" class="acc-file-input">
+            <div class="acc-dropzone-content" id="dropzonePrompt">
+              <i class="fa-solid fa-cloud-arrow-up acc-dropzone-icon"></i>
+              <span class="acc-dropzone-text">Click or drop icon image</span>
+              <span class="acc-dropzone-hint">PNG, JPG, or SVG (transparent recommended)</span>
+            </div>
+            <div class="acc-dropzone-preview" id="dropzonePreview" style="display: none;">
+              <div class="acc-preview-box">
+                <img id="previewImg" src="" alt="Icon Preview">
+              </div>
+              <span class="acc-preview-name" id="previewFileName"></span>
+              <button type="button" class="acc-preview-remove" id="removePreviewBtn" title="Remove picture">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="acc-modal-actions">
+          <button type="button" class="acc-btn-cancel" id="cancelAddModalBtn">Cancel</button>
+          <button type="submit" class="acc-btn-submit">Add to Menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal for Adding New Product -->
+  <div class="acc-modal-overlay" id="addProductModal">
+    <div class="acc-modal-card acc-product-modal-card">
+      <div class="acc-modal-header">
+        <div class="acc-modal-title-wrap">
+          <h3 class="acc-modal-title">Add New Product</h3>
+          <span class="acc-modal-subtitle" id="addProductModalCategorySubtitle">Adding to Cosmatics</span>
+        </div>
+        <button type="button" class="acc-modal-close" id="closeAddProductModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="addProductForm" class="acc-modal-form">
+        <!-- 1. Product Picture Upload -->
+        <div class="acc-form-group">
+          <label class="acc-form-label">Product Picture *</label>
+          <div class="acc-file-dropzone" id="prodPicDropzone">
+            <input type="file" id="newProductImage" accept="image/png, image/jpeg, image/webp" class="acc-file-input" required>
+            <div class="acc-dropzone-content" id="prodDropzonePrompt">
+              <i class="fa-solid fa-cloud-arrow-up acc-dropzone-icon"></i>
+              <span class="acc-dropzone-text">Click or drop product photo</span>
+              <span class="acc-dropzone-hint">PNG, JPG, or WebP</span>
+            </div>
+            <div class="acc-dropzone-preview" id="prodDropzonePreview" style="display: none;">
+              <div class="acc-preview-box acc-product-preview-box">
+                <img id="prodPreviewImg" src="" alt="Product Preview">
+              </div>
+              <span class="acc-preview-name" id="prodPreviewFileName"></span>
+              <button type="button" class="acc-preview-remove" id="removeProdPreviewBtn" title="Remove picture">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Product Category / Type -->
+        <div class="acc-form-group">
+          <label for="newProductCategory" class="acc-form-label">Category / Type *</label>
+          <select id="newProductCategory" class="acc-form-input acc-form-select" required>
+            <!-- Populated dynamically from side menu options -->
+          </select>
+        </div>
+
+        <!-- 3. Product Title / Name -->
+        <div class="acc-form-group">
+          <label for="newProductTitle" class="acc-form-label">Product Name *</label>
+          <input 
+            type="text" 
+            id="newProductTitle" 
+            class="acc-form-input" 
+            placeholder="e.g. Classic Cosmatics Piece" 
+            required
+            maxlength="60"
+          >
+        </div>
+
+        <!-- 4. Price & Link -->
+        <div class="acc-form-row">
+          <div class="acc-form-group acc-flex-1">
+            <label for="newProductPrice" class="acc-form-label">Price *</label>
+            <input 
+              type="text" 
+              id="newProductPrice" 
+              class="acc-form-input" 
+              placeholder="$120.00" 
+              required
+              maxlength="20"
+            >
+          </div>
+          <div class="acc-form-group acc-flex-2">
+            <label for="newProductLink" class="acc-form-label">Product Link / URL *</label>
+            <input 
+              type="url" 
+              id="newProductLink" 
+              class="acc-form-input" 
+              placeholder="https://example.com/item" 
+              required
+            >
+          </div>
+        </div>
+
+        <!-- 5. Description -->
+        <div class="acc-form-group">
+          <label for="newProductDesc" class="acc-form-label">Description *</label>
+          <textarea 
+            id="newProductDesc" 
+            class="acc-form-input acc-form-textarea" 
+            placeholder="Describe the materials, craftsmanship, finish, dimensions, or styling notes..." 
+            rows="3" 
+            required
+            maxlength="400"
+          ></textarea>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="acc-modal-actions">
+          <button type="button" class="acc-btn-cancel" id="cancelAddProductModalBtn">Cancel</button>
+          <button type="submit" class="acc-btn-submit">Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <script>
+    // Page Configuration
+    const PAGE_CONFIG = {
+      title: "Cosmatics",
+      slug: "cosmatics",
+      avatar: "assets/cosmatics.jpeg",
+      storageCategoriesKey: "trendora_cosmatics_categories",
+      storageProductsKey: "trendora_cosmatics_products"
+    };
+
+    // State & Selectors
+    const subcatList = document.getElementById('subcatList');
+    const modalOverlay = document.getElementById('addOptionModal');
+    const openAddModalBtn = document.getElementById('openAddModalBtn');
+    const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+    const cancelAddModalBtn = document.getElementById('cancelAddModalBtn');
+    const addOptionForm = document.getElementById('addOptionForm');
+    const newOptionName = document.getElementById('newOptionName');
+    const newOptionIcon = document.getElementById('newOptionIcon');
+    const dropzonePrompt = document.getElementById('dropzonePrompt');
+    const dropzonePreview = document.getElementById('dropzonePreview');
+    const previewImg = document.getElementById('previewImg');
+    const previewFileName = document.getElementById('previewFileName');
+    const removePreviewBtn = document.getElementById('removePreviewBtn');
+
+    let uploadedIconDataUrl = '';
+
+    // Open/Close Add Option Modal
+    function openModal() {
+      modalOverlay.classList.add('open');
+      newOptionName.focus();
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      resetForm();
+    }
+
+    function resetForm() {
+      addOptionForm.reset();
+      uploadedIconDataUrl = '';
+      previewImg.src = '';
+      previewFileName.textContent = '';
+      dropzonePrompt.style.display = 'flex';
+      dropzonePreview.style.display = 'none';
+    }
+
+    openAddModalBtn.addEventListener('click', openModal);
+    closeAddModalBtn.addEventListener('click', closeModal);
+    cancelAddModalBtn.addEventListener('click', closeModal);
+
+    // Product Modal State & Selectors
+    const addProductModal = document.getElementById('addProductModal');
+    const closeAddProductModalBtn = document.getElementById('closeAddProductModalBtn');
+    const cancelAddProductModalBtn = document.getElementById('cancelAddProductModalBtn');
+    const addProductForm = document.getElementById('addProductForm');
+    const addProductModalCategorySubtitle = document.getElementById('addProductModalCategorySubtitle');
+    const newProductCategory = document.getElementById('newProductCategory');
+    const newProductImage = document.getElementById('newProductImage');
+    const newProductTitle = document.getElementById('newProductTitle');
+    const newProductPrice = document.getElementById('newProductPrice');
+    const newProductLink = document.getElementById('newProductLink');
+    const newProductDesc = document.getElementById('newProductDesc');
+    const prodDropzonePrompt = document.getElementById('prodDropzonePrompt');
+    const prodDropzonePreview = document.getElementById('prodDropzonePreview');
+    const prodPreviewImg = document.getElementById('prodPreviewImg');
+    const prodPreviewFileName = document.getElementById('prodPreviewFileName');
+    const removeProdPreviewBtn = document.getElementById('removeProdPreviewBtn');
+
+    let uploadedProductImgDataUrl = '';
+
+    function getCustomCategories() {
+      try {
+        return JSON.parse(localStorage.getItem(PAGE_CONFIG.storageCategoriesKey) || '[]');
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function saveCustomCategories(data) {
+      localStorage.setItem(PAGE_CONFIG.storageCategoriesKey, JSON.stringify(data));
+    }
+
+    function getCustomProducts() {
+      try {
+        return JSON.parse(localStorage.getItem(PAGE_CONFIG.storageProductsKey) || '{}');
+      } catch(e) {
+        return {};
+      }
+    }
+
+    function saveCustomProducts(data) {
+      localStorage.setItem(PAGE_CONFIG.storageProductsKey, JSON.stringify(data));
+    }
+
+    function populateProductCategoryOptions(selectedKey) {
+      if (!newProductCategory) return;
+
+      const customOptions = getCustomCategories();
+      let allOptions = customOptions.map(function(c) { return { key: c.slug, name: c.name }; });
+
+      if (allOptions.length === 0) {
+        allOptions = [{ key: PAGE_CONFIG.slug, name: PAGE_CONFIG.title }];
+      }
+
+      newProductCategory.innerHTML = allOptions.map(function(opt) {
+        var isSelected = opt.key === selectedKey ? 'selected' : '';
+        return '<option value="' + opt.key + '" ' + isSelected + '>' + opt.name + '</option>';
+      }).join('');
+    }
+
+    function openProductModal() {
+      populateProductCategoryOptions(currentCategoryKey);
+      if (addProductModalCategorySubtitle) {
+        addProductModalCategorySubtitle.textContent = 'Adding to ' + currentCategoryDisplayName;
+      }
+      addProductModal.classList.add('open');
+      newProductTitle.focus();
+    }
+
+    if (newProductCategory) {
+      newProductCategory.addEventListener('change', function() {
+        const selectedOption = newProductCategory.options[newProductCategory.selectedIndex];
+        if (addProductModalCategorySubtitle && selectedOption) {
+          addProductModalCategorySubtitle.textContent = 'Adding to ' + selectedOption.text;
+        }
+      });
+    }
+
+    function closeProductModal() {
+      addProductModal.classList.remove('open');
+      resetProductForm();
+    }
+
+    function resetProductForm() {
+      addProductForm.reset();
+      uploadedProductImgDataUrl = '';
+      prodPreviewImg.src = '';
+      prodPreviewFileName.textContent = '';
+      prodDropzonePrompt.style.display = 'flex';
+      prodDropzonePreview.style.display = 'none';
+    }
+
+    const sideAddProductBtn = document.getElementById('sideAddProductBtn');
+    if (sideAddProductBtn) {
+      sideAddProductBtn.addEventListener('click', openProductModal);
+    }
+
+    if (closeAddProductModalBtn) {
+      closeAddProductModalBtn.addEventListener('click', closeProductModal);
+    }
+    if (cancelAddProductModalBtn) {
+      cancelAddProductModalBtn.addEventListener('click', closeProductModal);
+    }
+
+    addProductModal.addEventListener('click', function(e) {
+      if (e.target === addProductModal) closeProductModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (modalOverlay.classList.contains('open')) closeModal();
+        if (addProductModal.classList.contains('open')) closeProductModal();
+      }
+    });
+
+    // Handle File Upload and Preview for Add Option Modal
+    newOptionIcon.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          uploadedIconDataUrl = event.target.result;
+          previewImg.src = uploadedIconDataUrl;
+          previewFileName.textContent = file.name;
+          dropzonePrompt.style.display = 'none';
+          dropzonePreview.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    removePreviewBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      newOptionIcon.value = '';
+      uploadedIconDataUrl = '';
+      previewImg.src = '';
+      previewFileName.textContent = '';
+      dropzonePrompt.style.display = 'flex';
+      dropzonePreview.style.display = 'none';
+    });
+
+    // Handle File Upload and Preview for Add Product Modal
+    newProductImage.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          uploadedProductImgDataUrl = event.target.result;
+          prodPreviewImg.src = uploadedProductImgDataUrl;
+          prodPreviewFileName.textContent = file.name;
+          prodDropzonePrompt.style.display = 'none';
+          prodDropzonePreview.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    removeProdPreviewBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      newProductImage.value = '';
+      uploadedProductImgDataUrl = '';
+      prodPreviewImg.src = '';
+      prodPreviewFileName.textContent = '';
+      prodDropzonePrompt.style.display = 'flex';
+      prodDropzonePreview.style.display = 'none';
+    });
+
+    // Delegated click event for active selection, category switching & custom item deletion
+    subcatList.addEventListener('click', function(e) {
+      const deleteBtn = e.target.closest('.acc-subcat-delete');
+      if (deleteBtn) {
+        e.stopPropagation();
+        const row = deleteBtn.closest('.acc-subcat-row');
+        const slug = row.dataset.subcat;
+        deleteCustomOption(slug);
+        row.remove();
+        return;
+      }
+
+      const row = e.target.closest('.acc-subcat-row');
+      if (row) {
+        document.querySelectorAll('.acc-subcat-row').forEach(function(r) { r.classList.remove('active'); });
+        row.classList.add('active');
+
+        const slug = row.dataset.subcat;
+        const labelEl = row.querySelector('.acc-subcat-label');
+        const name = row.dataset.tooltip || (labelEl ? labelEl.textContent : PAGE_CONFIG.title);
+        const iconImg = row.querySelector('.acc-subcat-box img');
+        const iconSrc = iconImg ? iconImg.src : '';
+        renderCategoryProducts(slug, name, iconSrc);
+      }
+    });
+
+    // Create and render option row
+    function renderOptionRow(opt) {
+      const row = document.createElement('div');
+      row.className = 'acc-subcat-row';
+      row.dataset.subcat = opt.slug;
+      row.dataset.tooltip = opt.name;
+
+      const imgHtml = opt.iconSrc ? '<img src="' + opt.iconSrc + '" alt="' + opt.name + '">' : '';
+      const delHtml = '<button type="button" class="acc-subcat-delete" title="Delete ' + opt.name + '">&times;</button>';
+
+      row.innerHTML = 
+        '<div class="acc-subcat-box">' + imgHtml + '</div>' +
+        '<span class="acc-subcat-label">' + opt.name + '</span>' +
+        delHtml;
+
+      subcatList.appendChild(row);
+    }
+
+    // Sidebar Slide Toggle
+    const accSideMenu = document.getElementById('accSideMenu');
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+
+    sidebarToggleBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      accSideMenu.classList.toggle('collapsed');
+      const isCollapsed = accSideMenu.classList.contains('collapsed');
+      sidebarToggleBtn.setAttribute('title', isCollapsed ? 'Expand Menu' : 'Collapse Menu');
+      sidebarToggleBtn.setAttribute('aria-expanded', !isCollapsed);
+    });
+
+    const productGrid = document.getElementById('productGrid');
+    const activeCategoryTitle = document.getElementById('activeCategoryTitle');
+    const activeCategoryTitleIcon = document.getElementById('activeCategoryTitleIcon');
+    const productCountBadge = document.getElementById('productCountBadge');
+
+    // In-Page Right Side Selected Product Details Panel Selectors
+    const productDetailPanel = document.getElementById('productDetailPanel');
+    const closeDetailPanelBtn = document.getElementById('closeDetailPanelBtn');
+    const drawerCategoryTag = document.getElementById('drawerCategoryTag');
+    const drawerProductImg = document.getElementById('drawerProductImg');
+    const drawerProductTitle = document.getElementById('drawerProductTitle');
+    const drawerProductPrice = document.getElementById('drawerProductPrice');
+    const drawerProductDesc = document.getElementById('drawerProductDesc');
+    const drawerProductRawUrl = document.getElementById('drawerProductRawUrl');
+    const drawerProductUrlText = document.getElementById('drawerProductUrlText');
+    const drawerProductVisitBtn = document.getElementById('drawerProductVisitBtn');
+    const drawerCopyBtn = document.getElementById('drawerCopyBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+
+    let currentCategoryKey = PAGE_CONFIG.slug;
+    let currentCategoryProducts = [];
+    let currentCategoryDisplayName = PAGE_CONFIG.title;
+
+    function renderCategoryProducts(categoryKey, categoryDisplayName, categoryIconSrc) {
+      if (!productGrid) return;
+
+      currentCategoryKey = categoryKey || PAGE_CONFIG.slug;
+      currentCategoryDisplayName = categoryDisplayName || PAGE_CONFIG.title;
+      activeCategoryTitle.textContent = currentCategoryDisplayName;
+
+      if (activeCategoryTitleIcon) {
+        activeCategoryTitleIcon.src = categoryIconSrc || PAGE_CONFIG.avatar;
+        activeCategoryTitleIcon.alt = currentCategoryDisplayName;
+      }
+      
+      const customMap = getCustomProducts();
+      const items = (customMap[currentCategoryKey] || []).map(function(p) { return Object.assign({}, p, { isCustom: true }); });
+      currentCategoryProducts = items;
+      productCountBadge.textContent = items.length + ' ' + (items.length === 1 ? 'Item' : 'Items');
+
+      closeProductDetailPanel();
+
+      if (items.length === 0) {
+        productGrid.innerHTML = 
+          '<div class="acc-empty-products">' +
+            '<i class="fa-solid fa-gem acc-empty-icon"></i>' +
+            '<div class="acc-empty-text">No items in ' + currentCategoryDisplayName + ' yet</div>' +
+            '<div class="acc-empty-subtext">Click "Add Option" in the side menu to create categories, and "Upload Product" to add your collection.</div>' +
+          '</div>';
+        return;
+      }
+
+      productGrid.innerHTML = items.map(function(product, idx) {
+        var delBtn = product.isCustom ? '<button type="button" class="acc-product-delete-btn" data-custom-id="' + product.id + '" title="Delete this product">&times;</button>' : '';
+        return (
+          '<div class="acc-product-card" data-index="' + idx + '" title="Click to view details in side panel">' +
+            delBtn +
+            '<div class="acc-product-img-wrap">' +
+              '<img src="' + product.image + '" alt="' + (product.title || currentCategoryDisplayName) + '" loading="lazy">' +
+            '</div>' +
+            '<div class="acc-product-meta">' +
+              '<span class="acc-product-price">' + product.price + '</span>' +
+              '<button type="button" class="acc-product-action-btn" title="View Details on Right Side">' +
+                '<i class="fa-solid fa-arrow-up-right-from-square"></i>' +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function openProductDetailPanel(product, categoryName) {
+      if (!product || !productDetailPanel) return;
+
+      drawerCategoryTag.textContent = categoryName || PAGE_CONFIG.title;
+      drawerProductImg.src = product.image;
+      drawerProductImg.alt = product.title || (categoryName + ' Item');
+      drawerProductTitle.textContent = product.title || (categoryName + ' Item');
+      drawerProductPrice.textContent = product.price;
+      drawerProductDesc.textContent = product.description || 'Exquisitely crafted luxury piece designed with timeless aesthetics, premium materials, and sophisticated craftsmanship.';
+
+      const url = product.link || 'https://trendora.fashion/products';
+      drawerProductRawUrl.href = url;
+      drawerProductUrlText.textContent = url;
+      drawerProductVisitBtn.href = url;
+
+      copyBtnText.textContent = 'Copy';
+      drawerCopyBtn.classList.remove('copied');
+
+      productDetailPanel.classList.add('open');
+    }
+
+    function closeProductDetailPanel() {
+      if (productDetailPanel) {
+        productDetailPanel.classList.remove('open');
+      }
+      document.querySelectorAll('.acc-product-card').forEach(function(c) { c.classList.remove('active-selected'); });
+    }
+
+    productGrid.addEventListener('click', function(e) {
+      const deleteBtn = e.target.closest('.acc-product-delete-btn');
+      if (deleteBtn) {
+        e.stopPropagation();
+        const prodId = deleteBtn.dataset.customId;
+        const customMap = getCustomProducts();
+        if (customMap[currentCategoryKey]) {
+          customMap[currentCategoryKey] = customMap[currentCategoryKey].filter(function(p) { return p.id !== prodId; });
+          saveCustomProducts(customMap);
+        }
+        closeProductDetailPanel();
+        renderCategoryProducts(currentCategoryKey, currentCategoryDisplayName);
+        return;
+      }
+
+      const card = e.target.closest('.acc-product-card');
+      if (!card) return;
+
+      const idx = parseInt(card.dataset.index, 10);
+      const product = currentCategoryProducts[idx];
+      if (product) {
+        document.querySelectorAll('.acc-product-card').forEach(function(c) { c.classList.remove('active-selected'); });
+        card.classList.add('active-selected');
+        openProductDetailPanel(product, currentCategoryDisplayName);
+      }
+    });
+
+    if (closeDetailPanelBtn) {
+      closeDetailPanelBtn.addEventListener('click', closeProductDetailPanel);
+    }
+
+    if (drawerCopyBtn) {
+      drawerCopyBtn.addEventListener('click', async function(e) {
+        e.preventDefault();
+        const url = drawerProductRawUrl.href;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            throw new Error('Fallback needed');
+          }
+        } catch (err) {
+          const input = document.createElement('input');
+          input.value = url;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+        }
+        copyBtnText.textContent = 'Copied!';
+        drawerCopyBtn.classList.add('copied');
+        setTimeout(function() {
+          copyBtnText.textContent = 'Copy';
+          drawerCopyBtn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && productDetailPanel && productDetailPanel.classList.contains('open')) {
+        closeProductDetailPanel();
+      }
+    });
+
+    addProductForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (!uploadedProductImgDataUrl) {
+        alert('Please select or upload a product picture.');
+        return;
+      }
+
+      let price = newProductPrice.value.trim();
+      if (!price.startsWith('$')) {
+        price = '$' + price;
+      }
+
+      let link = newProductLink.value.trim();
+      if (link && !link.startsWith('http://') && !link.startsWith('https://')) {
+        link = 'https://' + link;
+      }
+
+      const targetCategoryKey = newProductCategory ? (newProductCategory.value || currentCategoryKey) : currentCategoryKey;
+      const selectedOption = newProductCategory && newProductCategory.options[newProductCategory.selectedIndex];
+      const targetCategoryDisplayName = selectedOption ? selectedOption.text : currentCategoryDisplayName;
+
+      const newProduct = {
+        id: 'prod_' + Date.now(),
+        title: newProductTitle.value.trim() || (targetCategoryDisplayName + ' Item'),
+        price: price,
+        image: uploadedProductImgDataUrl,
+        description: newProductDesc.value.trim() || 'Exquisitely crafted luxury piece designed with timeless aesthetics, premium materials, and sophisticated craftsmanship.',
+        link: link || 'https://trendora.fashion/products',
+        isCustom: true
+      };
+
+      const customMap = getCustomProducts();
+      if (!customMap[targetCategoryKey]) {
+        customMap[targetCategoryKey] = [];
+      }
+      customMap[targetCategoryKey].unshift(newProduct);
+      saveCustomProducts(customMap);
+
+      let targetRowIcon = '';
+      document.querySelectorAll('.acc-subcat-row').forEach(function(r) {
+        const matches = r.dataset.subcat === targetCategoryKey;
+        r.classList.toggle('active', matches);
+        if (matches) {
+          const img = r.querySelector('.acc-subcat-box img');
+          if (img) targetRowIcon = img.src;
+        }
+      });
+
+      renderCategoryProducts(targetCategoryKey, targetCategoryDisplayName, targetRowIcon);
+
+      const firstCard = productGrid.querySelector('.acc-product-card');
+      if (firstCard) {
+        firstCard.classList.add('active-selected');
+        openProductDetailPanel(newProduct, targetCategoryDisplayName);
+      }
+
+      closeProductModal();
+    });
+
+    addOptionForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = newOptionName.value.trim();
+      if (!name) return;
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now();
+      const iconSrc = uploadedIconDataUrl;
+
+      const customOptions = getCustomCategories();
+      customOptions.push({ name: name, slug: slug, iconSrc: iconSrc });
+      saveCustomCategories(customOptions);
+
+      renderOptionRow({ name: name, slug: slug, iconSrc: iconSrc, isCustom: true });
+
+      document.querySelectorAll('.acc-subcat-row').forEach(function(r) { r.classList.remove('active'); });
+      const addedRow = subcatList.querySelector('[data-subcat="' + slug + '"]');
+      if (addedRow) addedRow.classList.add('active');
+
+      renderCategoryProducts(slug, name, iconSrc);
+
+      closeModal();
+    });
+
+    function deleteCustomOption(slug) {
+      let customOptions = getCustomCategories();
+      customOptions = customOptions.filter(function(item) { return item.slug !== slug; });
+      saveCustomCategories(customOptions);
+
+      const activeRow = subcatList.querySelector('.acc-subcat-row.active');
+      if (!activeRow || activeRow.dataset.subcat === slug) {
+        const firstRow = subcatList.querySelector('.acc-subcat-row');
+        if (firstRow) {
+          firstRow.classList.add('active');
+          const firstImg = firstRow.querySelector('.acc-subcat-box img');
+          renderCategoryProducts(firstRow.dataset.subcat, firstRow.dataset.tooltip, firstImg ? firstImg.src : '');
+        } else {
+          renderCategoryProducts(PAGE_CONFIG.slug, PAGE_CONFIG.title, PAGE_CONFIG.avatar);
+        }
+      }
+    }
+
+    function loadSavedCustomOptions() {
+      const customOptions = getCustomCategories();
+      customOptions.forEach(function(opt) { renderOptionRow(Object.assign({}, opt, { isCustom: true })); });
+
+      const firstRow = subcatList.querySelector('.acc-subcat-row');
+      if (firstRow) {
+        firstRow.classList.add('active');
+        const firstImg = firstRow.querySelector('.acc-subcat-box img');
+        renderCategoryProducts(firstRow.dataset.subcat, firstRow.dataset.tooltip, firstImg ? firstImg.src : '');
+      } else {
+        renderCategoryProducts(PAGE_CONFIG.slug, PAGE_CONFIG.title, PAGE_CONFIG.avatar);
+      }
+    }
+
+    loadSavedCustomOptions();
+  </script>
+
+</body>
+</html>
